@@ -6,6 +6,7 @@
     <title>슈퍼 3D 카트 레이싱 - SUPER KART 3D</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         * {
@@ -259,11 +260,14 @@
 
             <!-- 6자리 방 코드 표시 -->
             <div class="bg-slate-900/90 border-2 border-amber-400/50 rounded-2xl p-4 text-center mb-5 relative">
-                <div class="text-xs font-bold text-slate-400 mb-1">친구에게 공유할 6자리 방 번호</div>
-                <div class="flex items-center justify-center gap-3">
+                <div class="text-xs font-bold text-slate-400 mb-1">웹·미리보기 어디서든 접속 가능한 6자리 방 번호</div>
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                     <span id="lobby-room-code" class="font-arcade text-4xl sm:text-5xl text-amber-400 tracking-[0.2em]">000000</span>
                     <button id="btn-copy-code" class="btn-arcade bg-amber-400 text-slate-950 font-bold text-xs px-3 py-2 rounded-xl">
-                        📋 복사
+                        📋 번호 복사
+                    </button>
+                    <button id="btn-copy-link" class="btn-arcade bg-cyan-400 text-slate-950 font-bold text-xs px-3 py-2 rounded-xl">
+                        🔗 초대링크 복사
                     </button>
                 </div>
             </div>
@@ -408,28 +412,28 @@
         import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // ==========================================
-        // 1. 전역 상수 및 설정
+        // 1. 게임 핵심 상수 및 코스/아이템 데이터
         // ==========================================
+        const TRACK_SEGMENTS = 360;
+        const TRACK_WIDTH = 18;
+        const TOTAL_LAPS = 3;
+
         const KART_COLORS = [
-            { id: 'red', name: '파이어 레드', hex: 0xef4444, css: '#ef4444', accent: 0xfacc15 },
-            { id: 'blue', name: '코발트 블루', hex: 0x3b82f6, css: '#3b82f6', accent: 0x38bdf8 },
-            { id: 'yellow', name: '썬더 옐로우', hex: 0xeab308, css: '#eab308', accent: 0x1e293b },
-            { id: 'green', name: '에메랄드 그린', hex: 0x10b981, css: '#10b981', accent: 0xffffff },
-            { id: 'pink', name: '체리 핑크', hex: 0xec4899, css: '#ec4899', accent: 0xfde047 },
-            { id: 'purple', name: '갤럭시 퍼플', hex: 0x8b5cf6, css: '#8b5cf6', accent: 0x22d3ee }
+            { id: 'red',    name: '레드 파이어', hex: 0xef4444, accent: 0xfef08a, css: '#ef4444' },
+            { id: 'blue',   name: '블루 썬더',   hex: 0x3b82f6, accent: 0xbae6fd, css: '#3b82f6' },
+            { id: 'green',  name: '에메랄드',    hex: 0x10b981, accent: 0xfde047, css: '#10b981' },
+            { id: 'yellow', name: '골드 스타',   hex: 0xf59e0b, accent: 0xffffff, css: '#f59e0b' },
+            { id: 'purple', name: '네온 퍼플',   hex: 0xa855f7, accent: 0xf5d0fe, css: '#a855f7' },
+            { id: 'pink',   name: '체리 핑크',   hex: 0xec4899, accent: 0xfce7f3, css: '#ec4899' }
         ];
 
         const ITEMS = {
-            mushroom: { id: 'mushroom', name: '대시 버섯', icon: '🍄' },
-            banana:   { id: 'banana',   name: '바나나 껍질', icon: '🍌' },
-            shell:    { id: 'shell',    name: '유도 등껍질', icon: '🐢' },
-            star:     { id: 'star',     name: '무적 스타', icon: '⭐' }
+            mushroom: { icon: '🍄', name: '대시 버섯' },
+            banana:   { icon: '🍌', name: '바나나 껍질' },
+            shell:    { icon: '🐢', name: '유도 등껍질' },
+            star:     { icon: '⭐', name: '슈퍼 스타' }
         };
         const ITEM_KEYS = Object.keys(ITEMS);
-
-        const TOTAL_LAPS = 3;
-        const TRACK_WIDTH = 20;
-        const TRACK_SEGMENTS = 480;
 
         const COURSES = {
             mushroom: {
@@ -440,25 +444,22 @@
                 fogHex: 0x7dd3fc,
                 groundHex: 0x16a34a,
                 roadHex: '#1e293b',
-                curbA: [0xef / 255, 0x44 / 255, 0x44 / 255],
-                curbB: [1, 1, 1],
+                curbA: [0.94, 0.27, 0.27],
+                curbB: [0.98, 0.98, 0.98],
                 points: [
-                    new THREE.Vector3(0, 0, 0),
-                    new THREE.Vector3(0, 0, 95),
-                    new THREE.Vector3(42, 0, 165),
-                    new THREE.Vector3(120, 0, 172),
-                    new THREE.Vector3(175, 0, 118),
-                    new THREE.Vector3(155, 0, 42),
-                    new THREE.Vector3(95, 0, 18),
-                    new THREE.Vector3(105, 0, -52),
-                    new THREE.Vector3(168, 0, -105),
-                    new THREE.Vector3(138, 0, -175),
-                    new THREE.Vector3(52, 0, -182),
-                    new THREE.Vector3(-18, 0, -138),
-                    new THREE.Vector3(-72, 0, -162),
-                    new THREE.Vector3(-135, 0, -112),
-                    new THREE.Vector3(-112, 0, -45),
-                    new THREE.Vector3(-48, 0, -55)
+                    new THREE.Vector3(0, 0, -140),
+                    new THREE.Vector3(95, 0, -135),
+                    new THREE.Vector3(155, 0, -70),
+                    new THREE.Vector3(145, 0, 20),
+                    new THREE.Vector3(75, 0, 55),
+                    new THREE.Vector3(130, 0, 115),
+                    new THREE.Vector3(60, 0, 160),
+                    new THREE.Vector3(-45, 0, 145),
+                    new THREE.Vector3(-125, 0, 100),
+                    new THREE.Vector3(-155, 0, 15),
+                    new THREE.Vector3(-90, 0, -35),
+                    new THREE.Vector3(-135, 0, -105),
+                    new THREE.Vector3(-75, 0, -145)
                 ]
             },
             starlight: {
@@ -466,181 +467,156 @@
                 name: '🌟 스타라이트 서킷',
                 isNight: true,
                 skyHex: 0x090d16,
-                fogHex: 0x0f172a,
-                groundHex: 0x064e3b,
-                roadHex: '#0f172a',
-                curbA: [0x06 / 255, 0xb6 / 255, 0xd4 / 255],
-                curbB: [0xf4 / 255, 0x3f / 255, 0x5e / 255],
+                fogHex: 0x1e1b4b,
+                groundHex: 0x0f172a,
+                roadHex: '#111827',
+                curbA: [0.22, 0.74, 0.97],
+                curbB: [0.96, 0.45, 0.71],
                 points: [
-                    new THREE.Vector3(0, 0, 0),
-                    new THREE.Vector3(0, 0, 115),
-                    new THREE.Vector3(65, 0, 180),
-                    new THREE.Vector3(155, 0, 160),
-                    new THREE.Vector3(185, 0, 75),
-                    new THREE.Vector3(115, 0, 35),
-                    new THREE.Vector3(175, 0, -25),
-                    new THREE.Vector3(165, 0, -125),
-                    new THREE.Vector3(85, 0, -175),
-                    new THREE.Vector3(15, 0, -110),
-                    new THREE.Vector3(-55, 0, -175),
-                    new THREE.Vector3(-145, 0, -145),
-                    new THREE.Vector3(-165, 0, -55),
-                    new THREE.Vector3(-90, 0, -20),
-                    new THREE.Vector3(-135, 0, 55),
-                    new THREE.Vector3(-65, 0, 85),
-                    new THREE.Vector3(-45, 0, -35)
+                    new THREE.Vector3(0, 0, -150),
+                    new THREE.Vector3(110, 0, -145),
+                    new THREE.Vector3(165, 0, -85),
+                    new THREE.Vector3(105, 0, -25),
+                    new THREE.Vector3(165, 0, 45),
+                    new THREE.Vector3(120, 0, 135),
+                    new THREE.Vector3(25, 0, 110),
+                    new THREE.Vector3(-25, 0, 160),
+                    new THREE.Vector3(-125, 0, 145),
+                    new THREE.Vector3(-165, 0, 65),
+                    new THREE.Vector3(-95, 0, 10),
+                    new THREE.Vector3(-155, 0, -65),
+                    new THREE.Vector3(-105, 0, -145)
                 ]
             }
         };
 
         // ==========================================
-        // 2. 절차적 사운드 시스템 (Web Audio API)
+        // 2. Web Audio API 신디사이저 사운드 엔진
         // ==========================================
-        class SoundManager {
+        class SoundSynthesizer {
             constructor() {
                 this.ctx = null;
                 this.muted = false;
                 this.engineOsc = null;
                 this.engineGain = null;
-                this.driftOsc = null;
-                this.driftGain = null;
-                this.initialized = false;
             }
 
             init() {
-                if (this.initialized) {
-                    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-                    return;
-                }
                 try {
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    this.ctx = new AudioCtx();
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioCtx) return;
+                        this.ctx = new AudioCtx();
 
-                    // 엔진 사운드 오실레이터
-                    this.engineOsc = this.ctx.createOscillator();
-                    this.engineOsc.type = 'sawtooth';
-                    this.engineOsc.frequency.value = 55;
+                        this.engineOsc = this.ctx.createOscillator();
+                        this.engineOsc.type = 'sawtooth';
+                        this.engineOsc.frequency.value = 55;
 
-                    const filter = this.ctx.createBiquadFilter();
-                    filter.type = 'lowpass';
-                    filter.frequency.value = 260;
+                        const filter = this.ctx.createBiquadFilter();
+                        filter.type = 'lowpass';
+                        filter.frequency.value = 260;
 
-                    this.engineGain = this.ctx.createGain();
-                    this.engineGain.gain.value = 0;
+                        this.engineGain = this.ctx.createGain();
+                        this.engineGain.gain.value = 0;
 
-                    this.engineOsc.connect(filter);
-                    filter.connect(this.engineGain);
-                    this.engineGain.connect(this.ctx.destination);
-                    this.engineOsc.start();
-
-                    // 드리프트 타이어 마찰음
-                    this.driftOsc = this.ctx.createOscillator();
-                    this.driftOsc.type = 'triangle';
-                    this.driftOsc.frequency.value = 180;
-                    this.driftGain = this.ctx.createGain();
-                    this.driftGain.gain.value = 0;
-                    this.driftOsc.connect(this.driftGain);
-                    this.driftGain.connect(this.ctx.destination);
-                    this.driftOsc.start();
-
-                    this.initialized = true;
-                } catch (e) {
-                    console.warn('Web Audio API 초기화 실패:', e);
-                }
+                        this.engineOsc.connect(filter);
+                        filter.connect(this.engineGain);
+                        this.engineGain.connect(this.ctx.destination);
+                        this.engineOsc.start();
+                    }
+                    if (this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+                } catch (e) {}
             }
 
             toggleMute() {
                 this.muted = !this.muted;
-                if (this.muted && this.engineGain) {
+                if (this.muted && this.engineGain && this.ctx) {
                     this.engineGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
-                    this.driftGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
                 }
                 return this.muted;
             }
 
-            updateEngine(speedRatio, isDrifting, driftLevel, isRacing) {
-                if (!this.initialized || !this.ctx || this.muted || !isRacing) {
-                    if (this.engineGain) this.engineGain.gain.setTargetAtTime(0, this.ctx?.currentTime || 0, 0.08);
-                    if (this.driftGain) this.driftGain.gain.setTargetAtTime(0, this.ctx?.currentTime || 0, 0.08);
-                    return;
-                }
-                const now = this.ctx.currentTime;
-                const freq = 50 + Math.abs(speedRatio) * 125;
-                this.engineOsc.frequency.setTargetAtTime(freq, now, 0.05);
-                this.engineGain.gain.setTargetAtTime(0.055, now, 0.08);
-
-                if (isDrifting && Math.abs(speedRatio) > 0.3) {
-                    this.driftOsc.frequency.setTargetAtTime(driftLevel === 2 ? 320 : 220, now, 0.05);
-                    this.driftGain.gain.setTargetAtTime(0.04, now, 0.05);
-                } else {
-                    this.driftGain.gain.setTargetAtTime(0, now, 0.05);
-                }
-            }
-
-            playTone(freq, type = 'sine', duration = 0.15, vol = 0.12, slideTo = null) {
+            playTone(freq, duration, type = 'sine', vol = 0.14, slideTo = null) {
                 if (this.muted) return;
                 this.init();
                 if (!this.ctx) return;
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, now);
-                if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
-                gain.gain.setValueAtTime(vol, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + duration);
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, now);
+                    if (slideTo) {
+                        osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+                    }
+                    gain.gain.setValueAtTime(vol, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + duration);
+                } catch (e) {}
             }
 
-            playCountdown(isGo = false) {
-                if (isGo) {
-                    this.playTone(880, 'square', 0.45, 0.15, 1174);
-                } else {
-                    this.playTone(440, 'square', 0.18, 0.12);
-                }
-            }
-
-            playBoost() {
-                this.playTone(180, 'sawtooth', 0.4, 0.16, 680);
+            playCountdown(isGo) {
+                if (isGo) this.playTone(880, 0.45, 'triangle', 0.2);
+                else this.playTone(440, 0.22, 'triangle', 0.15);
             }
 
             playJump() {
-                this.playTone(240, 'sine', 0.14, 0.12, 480);
+                this.playTone(220, 0.18, 'sine', 0.14, 480);
             }
 
-            playItemTick() {
-                this.playTone(620 + Math.random() * 240, 'triangle', 0.06, 0.08);
+            playBoost() {
+                this.playTone(280, 0.42, 'sawtooth', 0.16, 760);
             }
 
             playItemGet() {
-                this.playTone(523, 'square', 0.1, 0.12);
-                setTimeout(() => this.playTone(784, 'square', 0.2, 0.12), 90);
+                this.playTone(523, 0.12, 'triangle', 0.15, 784);
+            }
+
+            playItemTick() {
+                this.playTone(660, 0.05, 'square', 0.06);
             }
 
             playHit() {
-                this.playTone(220, 'sawtooth', 0.35, 0.18, 65);
+                this.playTone(190, 0.35, 'sawtooth', 0.18, 65);
             }
 
             playLap() {
-                [523, 659, 784, 1046].forEach((f, i) => {
-                    setTimeout(() => this.playTone(f, 'triangle', 0.18, 0.14), i * 80);
-                });
+                this.playTone(523, 0.14, 'triangle', 0.15);
+                setTimeout(() => this.playTone(659, 0.14, 'triangle', 0.15), 110);
+                setTimeout(() => this.playTone(784, 0.25, 'triangle', 0.16), 220);
             }
 
             playFinish() {
-                const notes = [523, 659, 784, 1046, 784, 1046];
-                notes.forEach((f, i) => {
-                    setTimeout(() => this.playTone(f, 'square', 0.22, 0.14), i * 110);
+                const notes = [523, 659, 784, 1046];
+                notes.forEach((n, i) => {
+                    setTimeout(() => this.playTone(n, 0.25, 'triangle', 0.18), i * 120);
                 });
             }
+
+            updateEngine(speedRatio, isDrifting, driftLevel, isActive) {
+                if (!this.ctx || !this.engineOsc || !this.engineGain) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    if (this.muted || !isActive) {
+                        this.engineGain.gain.setTargetAtTime(0, now, 0.08);
+                        return;
+                    }
+                    const ratio = Math.min(1.4, Math.abs(speedRatio));
+                    const driftBoost = isDrifting ? 18 + driftLevel * 12 : 0;
+                    this.engineOsc.frequency.setTargetAtTime(52 + ratio * 95 + driftBoost, now, 0.06);
+                    this.engineGain.gain.setTargetAtTime(0.035 + ratio * 0.04, now, 0.08);
+                } catch (e) {}
+            }
         }
-        const sound = new SoundManager();
+        const sound = new SoundSynthesizer();
 
         // ==========================================
-        // 3. Firebase 멀티플레이 매니저
+        // 3. 하이브리드 실시간 멀티플레이 서버 매니저 (클라우드 + 웹/미리보기 P2P)
         // ==========================================
         class MultiplayerManager {
             constructor() {
@@ -648,6 +624,7 @@
                 this.auth = null;
                 this.user = null;
                 this.appId = typeof __app_id !== 'undefined' ? __app_id : 'super-kart-3d';
+                this.transport = 'none'; // 'firebase' | 'web'
                 this.isReady = false;
                 this.roomCode = null;
                 this.isHost = false;
@@ -657,33 +634,66 @@
                 this.roomData = null;
                 this.remotePlayers = {};
                 this.lastSyncTime = 0;
+
+                // 웹/미리보기 전용 P2P(PeerJS) & 동일 브라우저 탭(BroadcastChannel) 상태
+                this.peer = null;
+                this.hostConn = null;
+                this.guestConns = new Map();
+                this.bc = null;
             }
 
             async init() {
                 const badge = document.getElementById('online-status-badge');
                 try {
-                    if (typeof __firebase_config === 'undefined') {
-                        badge.textContent = '오프라인 모드';
-                        return;
-                    }
-                    const firebaseConfig = JSON.parse(__firebase_config);
-                    const app = initializeApp(firebaseConfig);
-                    this.auth = getAuth(app);
-                    this.db = getFirestore(app);
+                    if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                        const firebaseConfig = typeof __firebase_config === 'string'
+                            ? JSON.parse(__firebase_config)
+                            : __firebase_config;
+                        const app = initializeApp(firebaseConfig);
+                        this.auth = getAuth(app);
+                        this.db = getFirestore(app);
 
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(this.auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(this.auth);
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            try {
+                                await signInWithCustomToken(this.auth, __initial_auth_token);
+                            } catch (tokenErr) {
+                                await signInAnonymously(this.auth);
+                            }
+                        } else {
+                            await signInAnonymously(this.auth);
+                        }
+
+                        if (this.auth.currentUser) {
+                            this.user = this.auth.currentUser;
+                            this.transport = 'firebase';
+                            this.isReady = true;
+                            badge.textContent = '🟢 온라인 서버 연결됨';
+                            badge.className = 'text-xs bg-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded-full font-bold';
+                            return;
+                        }
                     }
-                    this.user = this.auth.currentUser;
-                    this.isReady = !!this.user;
-                    badge.textContent = '🟢 온라인 서버 연결됨';
-                    badge.className = 'text-xs bg-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded-full font-bold';
                 } catch (err) {
-                    console.error('Firebase 연결 오류:', err);
-                    badge.textContent = '⚠️ 서버 연결 제한';
+                    console.warn('클라우드 서버 전환 -> 웹/미리보기 서버 활성화:', err);
                 }
+
+                // 미리보기 또는 일반 웹 환경에서 즉시 작동하는 실시간 웹 서버 활성화
+                this.initWebServer();
+            }
+
+            initWebServer() {
+                const badge = document.getElementById('online-status-badge');
+                const uid = 'web_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+                this.user = { uid };
+                this.transport = 'web';
+                this.isReady = true;
+
+                if (typeof BroadcastChannel !== 'undefined') {
+                    this.bc = new BroadcastChannel('superkart3d_web_server');
+                    this.bc.onmessage = (e) => this.handleWebMessage(e.data, null);
+                }
+
+                badge.textContent = '🟢 웹·미리보기 서버 연결됨';
+                badge.className = 'text-xs bg-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded-full font-bold';
             }
 
             getRoomRef(code) {
@@ -702,11 +712,29 @@
                 return collection(this.db, 'artifacts', this.appId, 'public', 'data', `kart_room_${code}_hazards`);
             }
 
+            createInitialPlayerState(uid, nickname, colorId, isHost) {
+                return {
+                    uid,
+                    nickname,
+                    colorId,
+                    isHost,
+                    joinedAt: Date.now(),
+                    x: 0, y: 0, z: 0, rotY: 0, speed: 0,
+                    lap: 1, progress: 0, finished: false, finishTime: 0,
+                    hasStar: false, isSpinning: false
+                };
+            }
+
             async createRoom(nickname, colorId) {
                 if (!this.isReady || !this.user) {
-                    showToast('온라인 서버에 연결되지 않았습니다. 혼자 하기를 이용해주세요!', 'error');
+                    showToast('서버 초기화 중입니다. 잠시 후 다시 시도해주세요!', 'error');
                     return null;
                 }
+
+                if (this.transport === 'web') {
+                    return this.createWebRoom(nickname, colorId);
+                }
+
                 let code = '';
                 for (let attempt = 0; attempt < 8; attempt++) {
                     code = String(Math.floor(100000 + Math.random() * 900000));
@@ -726,26 +754,72 @@
                     createdAt: Date.now()
                 });
 
-                await setDoc(this.getPlayerDoc(code, this.user.uid), {
-                    uid: this.user.uid,
-                    nickname,
-                    colorId,
-                    isHost: true,
-                    joinedAt: Date.now(),
-                    x: 0, y: 0, z: 0, rotY: 0, speed: 0,
-                    lap: 1, progress: 0, finished: false, finishTime: 0,
-                    hasStar: false, isSpinning: false
-                });
+                await setDoc(
+                    this.getPlayerDoc(code, this.user.uid),
+                    this.createInitialPlayerState(this.user.uid, nickname, colorId, true)
+                );
 
                 this.subscribeRoom(code);
                 return code;
             }
 
+            createWebRoom(nickname, colorId) {
+                this.cleanupWebPeer();
+                const code = String(Math.floor(100000 + Math.random() * 900000));
+                this.roomCode = code;
+                this.isHost = true;
+                this.roomData = {
+                    code,
+                    hostId: this.user.uid,
+                    status: 'waiting',
+                    courseId: game.selectedCourseId,
+                    fillBots: true,
+                    createdAt: Date.now()
+                };
+                this.remotePlayers = {
+                    [this.user.uid]: this.createInitialPlayerState(this.user.uid, nickname, colorId, true)
+                };
+
+                if (typeof window.Peer !== 'undefined') {
+                    try {
+                        this.peer = new window.Peer(`superkart3d-room-${code}`);
+                        this.peer.on('connection', (conn) => {
+                            conn.on('data', (msg) => this.handleWebMessage(msg, conn));
+                            conn.on('close', () => {
+                                for (const [uid, c] of this.guestConns.entries()) {
+                                    if (c === conn) {
+                                        this.guestConns.delete(uid);
+                                        delete this.remotePlayers[uid];
+                                        this.broadcastWebState();
+                                        game.onPlayersUpdate(this.remotePlayers);
+                                        break;
+                                    }
+                                }
+                            });
+                        });
+                        this.peer.on('error', (err) => {
+                            console.warn('Web P2P 시그널링 안내:', err.type);
+                        });
+                    } catch (e) {
+                        console.warn('Peer 생성 생략 (브로드캐스트 채널 사용):', e);
+                    }
+                }
+
+                game.onRoomStateUpdate(this.roomData, null);
+                game.onPlayersUpdate(this.remotePlayers);
+                return code;
+            }
+
             async joinRoom(code, nickname, colorId) {
                 if (!this.isReady || !this.user) {
-                    showToast('온라인 서버에 연결되지 않았습니다.', 'error');
+                    showToast('서버 연결을 준비 중입니다.', 'error');
                     return false;
                 }
+
+                if (this.transport === 'web') {
+                    return this.joinWebRoom(code, nickname, colorId);
+                }
+
                 const roomRef = this.getRoomRef(code);
                 const snap = await getDoc(roomRef);
                 if (!snap.exists()) {
@@ -767,19 +841,183 @@
                 this.roomCode = code;
                 this.isHost = (data.hostId === this.user.uid);
 
-                await setDoc(this.getPlayerDoc(code, this.user.uid), {
-                    uid: this.user.uid,
-                    nickname,
-                    colorId,
-                    isHost: this.isHost,
-                    joinedAt: Date.now(),
-                    x: 0, y: 0, z: 0, rotY: 0, speed: 0,
-                    lap: 1, progress: 0, finished: false, finishTime: 0,
-                    hasStar: false, isSpinning: false
-                });
+                await setDoc(
+                    this.getPlayerDoc(code, this.user.uid),
+                    this.createInitialPlayerState(this.user.uid, nickname, colorId, this.isHost)
+                );
 
                 this.subscribeRoom(code);
                 return true;
+            }
+
+            joinWebRoom(code, nickname, colorId) {
+                this.cleanupWebPeer();
+                this.roomCode = code;
+                this.isHost = false;
+                const myState = this.createInitialPlayerState(this.user.uid, nickname, colorId, false);
+
+                return new Promise((resolve) => {
+                    let settled = false;
+                    const finishJoin = (success, errMsg = '') => {
+                        if (settled) return;
+                        settled = true;
+                        clearTimeout(timeoutId);
+                        if (!success) {
+                            this.roomCode = null;
+                            this.cleanupWebPeer();
+                            if (errMsg) showToast(errMsg, 'error');
+                        }
+                        resolve(success);
+                    };
+
+                    const timeoutId = setTimeout(() => {
+                        finishJoin(false, '방 번호를 찾을 수 없거나 응답 시간이 초과되었습니다.');
+                    }, 4500);
+
+                    this._pendingJoinAck = (errMsg) => {
+                        if (errMsg) finishJoin(false, errMsg);
+                        else finishJoin(true);
+                    };
+
+                    // 1. 동일 브라우저(미리보기/새 탭) 즉시 연결 요청
+                    if (this.bc) {
+                        this.bc.postMessage({ type: 'join_req', code, player: myState });
+                    }
+
+                    // 2. 외부 웹/다른 기기 연결을 위한 PeerJS 호스트 접속
+                    if (typeof window.Peer !== 'undefined') {
+                        try {
+                            this.peer = new window.Peer();
+                            this.peer.on('open', () => {
+                                const conn = this.peer.connect(`superkart3d-room-${code}`, { reliable: true });
+                                this.hostConn = conn;
+                                conn.on('open', () => {
+                                    conn.send({ type: 'join_req', code, player: myState });
+                                });
+                                conn.on('data', (msg) => this.handleWebMessage(msg, conn));
+                                conn.on('close', () => {
+                                    if (this.roomCode === code) {
+                                        showToast('방장과의 연결이 종료되었습니다.', 'error');
+                                        game.returnToMenu();
+                                    }
+                                });
+                            });
+                            this.peer.on('error', () => {
+                                // BroadcastChannel 응답 대기 유지
+                            });
+                        } catch (e) {}
+                    }
+                });
+            }
+
+            handleWebMessage(msg, conn) {
+                if (!msg || msg.code !== this.roomCode) return;
+
+                if (this.isHost) {
+                    if (msg.type === 'join_req') {
+                        if (this.roomData.status !== 'waiting') {
+                            const errPayload = { type: 'join_err', code: this.roomCode, targetUid: msg.player.uid, msg: '이미 레이스가 시작된 방입니다!' };
+                            if (conn) conn.send(errPayload);
+                            if (this.bc) this.bc.postMessage(errPayload);
+                            return;
+                        }
+                        if (Object.keys(this.remotePlayers).length >= 6 && !this.remotePlayers[msg.player.uid]) {
+                            const errPayload = { type: 'join_err', code: this.roomCode, targetUid: msg.player.uid, msg: '방 인원이 가득 찼습니다 (최대 6명).' };
+                            if (conn) conn.send(errPayload);
+                            if (this.bc) this.bc.postMessage(errPayload);
+                            return;
+                        }
+                        if (conn) this.guestConns.set(msg.player.uid, conn);
+                        this.remotePlayers[msg.player.uid] = msg.player;
+                        game.onPlayersUpdate(this.remotePlayers);
+                        this.broadcastWebState();
+                    } else if (msg.type === 'player_sync') {
+                        if (this.remotePlayers[msg.uid]) {
+                            Object.assign(this.remotePlayers[msg.uid], msg.state);
+                            this.broadcastWebPlayers();
+                        }
+                    } else if (msg.type === 'hazard_add') {
+                        game.spawnRemoteHazard(msg.id, msg.hazard);
+                        this.relayToGuests(msg, msg.hazard.ownerId);
+                    } else if (msg.type === 'hazard_del') {
+                        game.removeHazardById(msg.id);
+                        this.relayToGuests(msg, msg.senderUid);
+                    } else if (msg.type === 'player_leave') {
+                        this.guestConns.delete(msg.uid);
+                        delete this.remotePlayers[msg.uid];
+                        game.onPlayersUpdate(this.remotePlayers);
+                        this.broadcastWebState();
+                    }
+                } else {
+                    // 게스트 수신 처리
+                    if (msg.type === 'join_err' && msg.targetUid === this.user.uid) {
+                        if (this._pendingJoinAck) {
+                            const cb = this._pendingJoinAck;
+                            this._pendingJoinAck = null;
+                            cb(msg.msg);
+                        }
+                    } else if (msg.type === 'room_sync') {
+                        if (this._pendingJoinAck) {
+                            const cb = this._pendingJoinAck;
+                            this._pendingJoinAck = null;
+                            cb(null);
+                        }
+                        const prevStatus = this.roomData?.status;
+                        this.roomData = msg.roomData;
+                        this.remotePlayers = msg.players;
+                        game.onRoomStateUpdate(this.roomData, prevStatus);
+                        game.onPlayersUpdate(this.remotePlayers);
+                    } else if (msg.type === 'players_sync') {
+                        this.remotePlayers = msg.players;
+                        game.onPlayersUpdate(this.remotePlayers);
+                    } else if (msg.type === 'hazard_add') {
+                        if (msg.hazard.ownerId !== this.user.uid) {
+                            game.spawnRemoteHazard(msg.id, msg.hazard);
+                        }
+                    } else if (msg.type === 'hazard_del') {
+                        game.removeHazardById(msg.id);
+                    } else if (msg.type === 'room_closed') {
+                        showToast('방장이 방을 종료했습니다.', 'error');
+                        this.roomCode = null;
+                        this.cleanupWebPeer();
+                        game.returnToMenu();
+                    }
+                }
+            }
+
+            broadcastWebState() {
+                const payload = {
+                    type: 'room_sync',
+                    code: this.roomCode,
+                    roomData: this.roomData,
+                    players: this.remotePlayers
+                };
+                this.guestConns.forEach(c => { if (c.open) c.send(payload); });
+                if (this.bc) this.bc.postMessage(payload);
+            }
+
+            broadcastWebPlayers() {
+                const payload = {
+                    type: 'players_sync',
+                    code: this.roomCode,
+                    players: this.remotePlayers
+                };
+                this.guestConns.forEach(c => { if (c.open) c.send(payload); });
+                if (this.bc) this.bc.postMessage(payload);
+            }
+
+            relayToGuests(payload, excludeUid) {
+                this.guestConns.forEach((c, uid) => {
+                    if (uid !== excludeUid && c.open) c.send(payload);
+                });
+                if (this.bc) this.bc.postMessage(payload);
+            }
+
+            cleanupWebPeer() {
+                if (this.hostConn) { try { this.hostConn.close(); } catch (e) {} this.hostConn = null; }
+                this.guestConns.forEach(c => { try { c.close(); } catch (e) {} });
+                this.guestConns.clear();
+                if (this.peer) { try { this.peer.destroy(); } catch (e) {} this.peer = null; }
             }
 
             subscribeRoom(code) {
@@ -823,29 +1061,53 @@
 
             async updateRoomStatus(status, extra = {}) {
                 if (!this.isReady || !this.roomCode || !this.isHost) return;
+                if (this.transport === 'web') {
+                    const prevStatus = this.roomData?.status;
+                    this.roomData = { ...this.roomData, status, ...extra };
+                    this.broadcastWebState();
+                    game.onRoomStateUpdate(this.roomData, prevStatus);
+                    return;
+                }
                 await updateDoc(this.getRoomRef(this.roomCode), { status, ...extra });
             }
 
             async syncMyKart(kart, force = false) {
                 if (!this.isReady || !this.user || !this.roomCode) return;
                 const now = performance.now();
-                if (!force && now - this.lastSyncTime < 65) return; // 약 15Hz 동기화
+                const interval = this.transport === 'web' ? 45 : 65;
+                if (!force && now - this.lastSyncTime < interval) return;
                 this.lastSyncTime = now;
 
+                const state = {
+                    x: Number(kart.pos.x.toFixed(2)),
+                    y: Number(kart.pos.y.toFixed(2)),
+                    z: Number(kart.pos.z.toFixed(2)),
+                    rotY: Number(kart.rotY.toFixed(3)),
+                    speed: Number(kart.speed.toFixed(1)),
+                    lap: kart.lap,
+                    progress: Number(kart.totalProgress.toFixed(4)),
+                    finished: kart.finished,
+                    finishTime: kart.finishTime,
+                    hasStar: kart.starTimer > 0,
+                    isSpinning: kart.spinTimer > 0
+                };
+
+                if (this.transport === 'web') {
+                    if (this.isHost) {
+                        if (this.remotePlayers[this.user.uid]) {
+                            Object.assign(this.remotePlayers[this.user.uid], state);
+                            this.broadcastWebPlayers();
+                        }
+                    } else {
+                        const msg = { type: 'player_sync', code: this.roomCode, uid: this.user.uid, state };
+                        if (this.hostConn && this.hostConn.open) this.hostConn.send(msg);
+                        if (this.bc) this.bc.postMessage(msg);
+                    }
+                    return;
+                }
+
                 try {
-                    await updateDoc(this.getPlayerDoc(this.roomCode, this.user.uid), {
-                        x: Number(kart.pos.x.toFixed(2)),
-                        y: Number(kart.pos.y.toFixed(2)),
-                        z: Number(kart.pos.z.toFixed(2)),
-                        rotY: Number(kart.rotY.toFixed(3)),
-                        speed: Number(kart.speed.toFixed(1)),
-                        lap: kart.lap,
-                        progress: Number(kart.totalProgress.toFixed(4)),
-                        finished: kart.finished,
-                        finishTime: kart.finishTime,
-                        hasStar: kart.starTimer > 0,
-                        isSpinning: kart.spinTimer > 0
-                    });
+                    await updateDoc(this.getPlayerDoc(this.roomCode, this.user.uid), state);
                 } catch (e) {
                     // 네트워크 일시 지연 무시
                 }
@@ -853,17 +1115,38 @@
 
             async publishHazard(id, hazardData) {
                 if (!this.isReady || !this.user || !this.roomCode) return;
+                const payload = { ...hazardData, ownerId: this.user.uid, createdAt: Date.now() };
+
+                if (this.transport === 'web') {
+                    const msg = { type: 'hazard_add', code: this.roomCode, id, hazard: payload };
+                    if (this.isHost) {
+                        this.relayToGuests(msg, this.user.uid);
+                    } else {
+                        if (this.hostConn && this.hostConn.open) this.hostConn.send(msg);
+                        if (this.bc) this.bc.postMessage(msg);
+                    }
+                    return;
+                }
+
                 try {
-                    await setDoc(doc(this.db, 'artifacts', this.appId, 'public', 'data', `kart_room_${this.roomCode}_hazards`, id), {
-                        ...hazardData,
-                        ownerId: this.user.uid,
-                        createdAt: Date.now()
-                    });
+                    await setDoc(doc(this.db, 'artifacts', this.appId, 'public', 'data', `kart_room_${this.roomCode}_hazards`, id), payload);
                 } catch (e) {}
             }
 
             async deleteHazard(id) {
                 if (!this.isReady || !this.roomCode) return;
+
+                if (this.transport === 'web') {
+                    const msg = { type: 'hazard_del', code: this.roomCode, id, senderUid: this.user.uid };
+                    if (this.isHost) {
+                        this.relayToGuests(msg, this.user.uid);
+                    } else {
+                        if (this.hostConn && this.hostConn.open) this.hostConn.send(msg);
+                        if (this.bc) this.bc.postMessage(msg);
+                    }
+                    return;
+                }
+
                 try {
                     await deleteDoc(doc(this.db, 'artifacts', this.appId, 'public', 'data', `kart_room_${this.roomCode}_hazards`, id));
                 } catch (e) {}
@@ -873,6 +1156,27 @@
                 const code = this.roomCode;
                 const wasHost = this.isHost;
                 this.unsubscribe();
+
+                if (this.transport === 'web') {
+                    if (code) {
+                        const msg = wasHost
+                            ? { type: 'room_closed', code }
+                            : { type: 'player_leave', code, uid: this.user?.uid };
+                        if (wasHost) {
+                            this.guestConns.forEach(c => { if (c.open) c.send(msg); });
+                        } else if (this.hostConn && this.hostConn.open) {
+                            this.hostConn.send(msg);
+                        }
+                        if (this.bc) this.bc.postMessage(msg);
+                    }
+                    this.cleanupWebPeer();
+                    this.roomCode = null;
+                    this.isHost = false;
+                    this.roomData = null;
+                    this.remotePlayers = {};
+                    return;
+                }
+
                 if (this.isReady && this.user && code) {
                     try {
                         await deleteDoc(this.getPlayerDoc(code, this.user.uid));
@@ -1558,7 +1862,7 @@
                     );
                     padMesh.position.set(pos.x, 0.12, pos.z);
                     padMesh.rotation.order = 'YXZ';
-                    padMesh.rotation.y = Math.atan2(s.tangent.x, s.tangent.z);
+                    padMesh.rotation.y = Math.atan2(s.tangent.x, s.tangent.z) + Math.PI;
                     padMesh.rotation.x = -Math.PI / 2;
                     this.worldGroup.add(padMesh);
                     this.boostPads.push({ pos });
@@ -1787,6 +2091,10 @@
                     visual.group.position.copy(pos);
                     visual.group.rotation.y = baseAngle;
 
+                    const initClosest = this.getClosestTrackSample(pos);
+                    const initT = initClosest.index / TRACK_SEGMENTS;
+                    const initProgress = initT > 0.5 ? initT - 1.0 : initT;
+
                     const kart = {
                         uid: r.uid,
                         nickname: r.nickname,
@@ -1812,10 +2120,10 @@
                         // 아이템
                         heldItem: null,
                         rouletteTimer: 0,
-                        // 트랙 진행도 & 랩
-                        trackT: 0.99 - row * 0.01,
+                        // 트랙 진행도 & 랩 (출발선 뒤 그리드에서 1/3랩으로 정확히 시작)
+                        trackT: initT,
                         lap: 1,
-                        totalProgress: 0,
+                        totalProgress: initProgress,
                         finished: false,
                         finishTime: 0,
                         // AI 전용 파라미터
@@ -2359,12 +2667,23 @@
 
             updateKartLapProgress(kart, sampleIndex) {
                 const newT = sampleIndex / TRACK_SEGMENTS;
-                const deltaT = newT - kart.trackT;
+                let deltaT = newT - kart.trackT;
 
-                // 결승선(0.0 <-> 1.0 경계) 통과 판정
-                if (deltaT < -0.65) {
-                    // 정방향 랩 증가
-                    kart.lap++;
+                // 결승선(0.0 <-> 1.0 경계) 통과 시 연속 진행도 보정
+                if (deltaT < -0.5) {
+                    deltaT += 1.0;
+                } else if (deltaT > 0.5) {
+                    deltaT -= 1.0;
+                }
+
+                kart.trackT = newT;
+                kart.totalProgress += deltaT;
+
+                const prevLap = kart.lap;
+                const currentLap = Math.max(1, Math.floor(kart.totalProgress) + 1);
+                kart.lap = currentLap;
+
+                if (currentLap > prevLap) {
                     if (kart.lap > TOTAL_LAPS && !kart.finished) {
                         kart.finished = true;
                         kart.finishTime = this.elapsedTime;
@@ -2375,37 +2694,6 @@
                     } else if (kart.isLocal && !kart.finished) {
                         sound.playLap();
                         showToast(`🏁 LAP ${kart.lap} / ${TOTAL_LAPS}!`, 'info');
-                    }
-                } else if (deltaT > 0.65) {
-                    // 역주행으로 결승선을 거꾸로 넘은 경우
-                    kart.lap = Math.max(1, kart.lap - 1);
-                }
-
-                kart.trackT = newT;
-                kart.totalProgress = (kart.lap - 1) + kart.trackT;
-            }
-
-            checkKartCollisions() {
-                for (let i = 0; i < this.karts.length; i++) {
-                    for (let j = i + 1; j < this.karts.length; j++) {
-                        const a = this.karts[i];
-                        const b = this.karts[j];
-                        const dist = a.pos.distanceTo(b.pos);
-                        if (dist < 2.2 && dist > 0.001) {
-                            const normal = a.pos.clone().sub(b.pos).normalize();
-                            const overlap = (2.2 - dist) * 0.5;
-                            a.pos.addScaledVector(normal, overlap);
-                            b.pos.addScaledVector(normal, -overlap);
-
-                            // 무적 스타 상태면 상대방을 스핀시킴
-                            if (a.starTimer > 0 && b.starTimer <= 0 && b.spinTimer <= 0) {
-                                b.spinTimer = 1.2;
-                                b.speed *= 0.4;
-                            } else if (b.starTimer > 0 && a.starTimer <= 0 && a.spinTimer <= 0) {
-                                a.spinTimer = 1.2;
-                                a.speed *= 0.4;
-                            }
-                        }
                     }
                 }
             }
@@ -2968,6 +3256,15 @@
             e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 6);
         });
 
+        // URL 해시/쿼리(#room=123456)로 접속한 경우 방 번호 자동 입력
+        const urlParams = new URLSearchParams(window.location.search);
+        const hashRoomMatch = window.location.hash.match(/room=(\d{6})/);
+        const invitedRoomCode = urlParams.get('room') || (hashRoomMatch ? hashRoomMatch[1] : '');
+        if (invitedRoomCode && /^\d{6}$/.test(invitedRoomCode)) {
+            codeInput.value = invitedRoomCode;
+            showToast(`초대된 방 번호 [${invitedRoomCode}]가 입력되었습니다. '방 참가'를 눌러주세요!`);
+        }
+
         document.getElementById('btn-join-room').addEventListener('click', async () => {
             sound.init();
             const code = codeInput.value.trim();
@@ -2982,16 +3279,27 @@
             btn.disabled = false;
         });
 
-        // 대기실 방 코드 복사 (iFrame 호환 execCommand 사용)
-        document.getElementById('btn-copy-code').addEventListener('click', () => {
-            const code = document.getElementById('lobby-room-code').textContent;
+        // 대기실 방 코드 및 초대 링크 복사 (iFrame 호환 execCommand 사용)
+        const copyTextToClipboard = (text, message) => {
             const temp = document.createElement('textarea');
-            temp.value = code;
+            temp.value = text;
             document.body.appendChild(temp);
             temp.select();
             document.execCommand('copy');
             document.body.removeChild(temp);
-            showToast(`방 번호 [${code}]가 클립보드에 복사되었습니다!`);
+            showToast(message);
+        };
+
+        document.getElementById('btn-copy-code').addEventListener('click', () => {
+            const code = document.getElementById('lobby-room-code').textContent;
+            copyTextToClipboard(code, `방 번호 [${code}]가 클립보드에 복사되었습니다!`);
+        });
+
+        document.getElementById('btn-copy-link').addEventListener('click', () => {
+            const code = document.getElementById('lobby-room-code').textContent;
+            const baseUrl = window.location.href.split('#')[0];
+            const inviteUrl = `${baseUrl}#room=${code}`;
+            copyTextToClipboard(inviteUrl, `방 [${code}] 웹 초대링크가 복사되었습니다!`);
         });
 
         // 대기실 나가기
