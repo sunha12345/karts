@@ -146,45 +146,14 @@
                 <h1 class="font-arcade text-4xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-b from-yellow-300 via-amber-400 to-orange-500 drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)]">
                     슈퍼 3D 카트 레이싱
                 </h1>
-                <p class="text-slate-300 text-xs sm:text-sm mt-1">드리프트 부스트 & 아이템 배틀! 혼자서 또는 친구와 함께 달리는 짜릿한 서킷</p>
+                <p class="text-slate-300 text-xs sm:text-sm mt-1">방장 시작 후 12개 서킷 & 캐릭터·카트 커스텀 조합으로 달리는 3D 레이싱!</p>
             </div>
 
-            <!-- 플레이어 커스터마이징 & 서킷 코스 선택 -->
-            <div class="bg-slate-800/70 rounded-2xl p-4 mb-4 border border-white/10 space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-                    <div>
-                        <label class="block text-xs font-bold text-amber-300 mb-1">레이서 닉네임</label>
-                        <input id="input-nickname" type="text" maxlength="10" placeholder="닉네임 입력"
-                            class="w-full bg-slate-900/90 border-2 border-slate-600 focus:border-amber-400 rounded-xl px-3 py-2 text-white font-bold outline-none transition">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-amber-300 mb-1">카트 색상 선택</label>
-                        <div id="color-picker" class="flex justify-between gap-2">
-                            <!-- JS로 6종 색상 버튼 생성 -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 서킷 코스 선택 + 실시간 코스 모양 미리보기 -->
-                <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <div class="w-full sm:flex-1">
-                        <label class="block text-xs font-bold text-cyan-300 mb-1.5">🏁 레이싱 서킷 코스 선택</label>
-                        <div class="grid grid-cols-2 gap-2" id="course-selector">
-                            <button type="button" data-course="mushroom" class="course-btn text-left bg-amber-500/25 border-2 border-amber-400 rounded-xl p-2.5 transition">
-                                <div class="font-bold text-xs sm:text-sm text-amber-300">🍄 버섯 그랑프리</div>
-                                <div class="text-[11px] text-slate-300">S자 코너 & 고속 직선</div>
-                            </button>
-                            <button type="button" data-course="starlight" class="course-btn text-left bg-slate-900/80 border border-slate-600 hover:bg-slate-800 rounded-xl p-2.5 transition">
-                                <div class="font-bold text-xs sm:text-sm text-purple-300">🌟 스타라이트 서킷</div>
-                                <div class="text-[11px] text-slate-300">네온 야간 & 연속 헤어핀</div>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="shrink-0 bg-slate-950/90 border-2 border-white/20 rounded-xl p-1.5 flex flex-col items-center">
-                        <canvas id="course-preview-canvas" width="110" height="76" class="block"></canvas>
-                        <span class="text-[10px] text-slate-400 font-bold">코스 레이아웃</span>
-                    </div>
-                </div>
+            <!-- 레이서 닉네임 설정 -->
+            <div class="bg-slate-800/70 rounded-2xl p-4 mb-4 border border-white/10">
+                <label class="block text-xs font-bold text-amber-300 mb-1.5">레이서 닉네임</label>
+                <input id="input-nickname" type="text" maxlength="10" placeholder="닉네임 입력"
+                    class="w-full bg-slate-900/90 border-2 border-slate-600 focus:border-amber-400 rounded-xl px-4 py-2.5 text-white font-bold outline-none transition">
             </div>
 
             <!-- 게임 모드 선택 -->
@@ -196,7 +165,7 @@
                             <span class="font-arcade text-xl text-blue-300">🏎️ 혼자 하기</span>
                             <span class="text-xs bg-blue-500/30 text-blue-200 px-2 py-0.5 rounded-full font-bold">vs AI 5명</span>
                         </div>
-                        <p class="text-xs text-slate-300 mb-3">AI 라이벌들과 즉시 3바퀴 그랑프리 레이스를 시작합니다.</p>
+                        <p class="text-xs text-slate-300 mb-3">캐릭터·카트를 조합하고 12개 서킷 중 원하는 코스를 골라 레이스합니다.</p>
                         <div class="mb-3">
                             <label class="block text-xs font-bold text-slate-400 mb-1">AI 난이도</label>
                             <div class="grid grid-cols-3 gap-1.5" id="difficulty-selector">
@@ -206,8 +175,8 @@
                             </div>
                         </div>
                     </div>
-                    <button id="btn-start-single" class="btn-arcade w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-arcade text-xl py-3 rounded-xl">
-                        🏁 바로 레이스 시작
+                    <button id="btn-start-single" class="btn-arcade w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-arcade text-lg sm:text-xl py-3 rounded-xl">
+                        🎮 캐릭터·카트 & 맵 선택 →
                     </button>
                 </div>
 
@@ -218,7 +187,7 @@
                             <span class="font-arcade text-xl text-emerald-300">🌐 멀티플레이</span>
                             <span id="online-status-badge" class="text-xs bg-amber-500/30 text-amber-200 px-2 py-0.5 rounded-full font-bold">서버 연결 중...</span>
                         </div>
-                        <p class="text-xs text-slate-300 mb-3">숫자 6자리 방 코드로 친구들과 실시간 대결을 즐기세요!</p>
+                        <p class="text-xs text-slate-300 mb-3">숫자 6자리 방 코드로 모인 뒤 방장이 시작을 누르면 맵과 카트를 고릅니다!</p>
                         
                         <!-- 방 참가 입력 -->
                         <div class="flex gap-2 mb-3">
@@ -285,13 +254,6 @@
 
             <!-- 방장 전용 컨트롤 / 게스트 안내 -->
             <div id="lobby-host-controls" class="space-y-3">
-                <div class="bg-slate-800/80 px-4 py-2.5 rounded-xl border border-white/10 flex items-center justify-between gap-2">
-                    <span class="text-xs font-bold text-cyan-300">🏁 레이스 코스</span>
-                    <div class="flex gap-1.5" id="lobby-course-selector">
-                        <button type="button" data-course="mushroom" class="lobby-course-btn bg-amber-500 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg">🍄 버섯 GP</button>
-                        <button type="button" data-course="starlight" class="lobby-course-btn bg-slate-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg">🌟 스타라이트</button>
-                    </div>
-                </div>
                 <div class="flex items-center justify-between bg-slate-800/80 px-4 py-3 rounded-xl border border-white/10">
                     <div>
                         <div class="text-sm font-bold text-white">🤖 AI 봇으로 빈자리 채우기</div>
@@ -302,14 +264,157 @@
                         <div class="w-11 h-6 bg-slate-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
                     </label>
                 </div>
-                <button id="btn-host-start-race" class="btn-arcade w-full bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-arcade text-2xl py-3.5 rounded-2xl">
-                    🏁 전원 레이스 시작!
+                <button id="btn-host-to-setup" class="btn-arcade w-full bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-arcade text-xl sm:text-2xl py-3.5 rounded-2xl">
+                    🚀 시작하기 (맵 & 카트 선택) →
                 </button>
             </div>
 
             <div id="lobby-guest-wait" class="hidden text-center bg-slate-800/70 rounded-2xl p-4 border border-white/10 space-y-1">
-                <div id="lobby-guest-course-info" class="text-xs font-bold text-cyan-300">선택된 코스: 🍄 버섯 그랑프리</div>
-                <div class="animate-pulse text-amber-300 font-bold text-sm">방장이 레이스를 시작하기를 기다리는 중입니다...</div>
+                <div class="text-xs font-bold text-cyan-300">모든 친구가 입장하면 방장이 시작을 누릅니다</div>
+                <div class="animate-pulse text-amber-300 font-bold text-sm">방장이 시작 버튼을 누르기를 기다리는 중입니다...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2.5. 캐릭터 · 카트 조합 & 12개 서킷 선택 화면 (시작 후 진입) -->
+    <div id="screen-setup" class="ui-layer hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="arcade-box interactive w-full max-w-5xl rounded-3xl p-4 sm:p-6 text-white my-auto">
+            <!-- 상단 헤더 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/15">
+                <div class="flex items-center gap-2.5">
+                    <button id="btn-setup-back" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
+                        ← 뒤로
+                    </button>
+                    <div>
+                        <h2 class="font-arcade text-xl sm:text-3xl text-amber-300">캐릭터 · 카트 조합 & 서킷 선택</h2>
+                        <p id="setup-subtitle" class="text-[11px] sm:text-xs text-slate-300">원하는 캐릭터와 카트를 조합하고 12개 서킷 중 코스를 선택하세요!</p>
+                    </div>
+                </div>
+                <span id="setup-mode-badge" class="text-xs font-bold bg-indigo-500/30 border border-indigo-400/50 text-indigo-200 px-3 py-1 rounded-full">
+                    싱글 그랑프리 준비
+                </span>
+            </div>
+
+            <!-- 멀티플레이 참가자 실시간 조합 현황 바 -->
+            <div id="setup-mp-roster" class="hidden mb-4 bg-slate-900/80 border border-white/10 rounded-2xl p-2.5">
+                <div class="text-[11px] font-bold text-emerald-300 mb-1.5">👥 참가자 실시간 조합 및 준비 상태</div>
+                <div id="setup-mp-roster-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
+                    <!-- JS 동적 렌더링 -->
+                </div>
+            </div>
+
+            <!-- 메인 2단 그리드: 좌측(캐릭터+카트+색상+능력치) / 우측(12개 맵 선택) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">
+                <!-- 좌측: 캐릭터 & 카트 조합 (5컬럼) -->
+                <div class="lg:col-span-5 bg-slate-800/75 rounded-2xl p-3.5 border border-white/10 flex flex-col justify-between space-y-3">
+                    <div>
+                        <!-- 1. 캐릭터 선택 -->
+                        <div class="mb-3">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="text-xs font-bold text-amber-300">1. 캐릭터 선택 (6종)</span>
+                                <span id="selected-char-tag" class="text-[11px] font-bold text-cyan-300">🍄 마리오스타</span>
+                            </div>
+                            <div id="character-picker" class="grid grid-cols-3 gap-1.5">
+                                <!-- JS 동적 생성 -->
+                            </div>
+                        </div>
+
+                        <!-- 2. 카트 바디 선택 -->
+                        <div class="mb-3">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="text-xs font-bold text-amber-300">2. 카트 바디 선택 (4종)</span>
+                                <span id="selected-kart-tag" class="text-[11px] font-bold text-emerald-300">🏎️ 스탠다드 카트</span>
+                            </div>
+                            <div id="kart-picker" class="grid grid-cols-2 gap-1.5">
+                                <!-- JS 동적 생성 -->
+                            </div>
+                        </div>
+
+                        <!-- 3. 카트 색상 선택 -->
+                        <div>
+                            <span class="block text-xs font-bold text-amber-300 mb-1.5">3. 카트 컬러 도색</span>
+                            <div id="color-picker" class="flex justify-between gap-2 bg-slate-900/70 p-2 rounded-xl">
+                                <!-- JS 동적 생성 -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 조합 종합 능력치 바 -->
+                    <div class="bg-slate-900/90 rounded-xl p-3 border border-white/10 space-y-2">
+                        <div class="text-xs font-bold text-slate-300 flex justify-between">
+                            <span>📊 현재 조합 성능 스탯</span>
+                            <span id="combo-synergy-text" class="text-amber-300">올라운더 밸런스</span>
+                        </div>
+                        <div class="space-y-1.5 text-[11px]">
+                            <div class="flex items-center gap-2">
+                                <span class="w-16 text-slate-300 font-bold">최고속도</span>
+                                <div class="flex-1 h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div id="stat-bar-speed" class="h-full bg-gradient-to-r from-amber-400 to-red-500 transition-all duration-200" style="width: 60%"></div>
+                                </div>
+                                <span id="stat-val-speed" class="w-8 text-right font-mono text-amber-300 font-bold">3.0</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-16 text-slate-300 font-bold">가속력</span>
+                                <div class="flex-1 h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div id="stat-bar-accel" class="h-full bg-gradient-to-r from-emerald-400 to-teal-400 transition-all duration-200" style="width: 60%"></div>
+                                </div>
+                                <span id="stat-val-accel" class="w-8 text-right font-mono text-emerald-300 font-bold">3.0</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-16 text-slate-300 font-bold">드리프트</span>
+                                <div class="flex-1 h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div id="stat-bar-drift" class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 transition-all duration-200" style="width: 60%"></div>
+                                </div>
+                                <span id="stat-val-drift" class="w-8 text-right font-mono text-cyan-300 font-bold">3.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측: 12개 서킷 맵 선택 (7컬럼) -->
+                <div class="lg:col-span-7 bg-slate-800/75 rounded-2xl p-3.5 border border-white/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold text-cyan-300">4. 서킷 코스 선택 (총 12개 코스)</span>
+                            <span id="setup-map-permission-badge" class="text-[11px] font-bold bg-amber-500/20 text-amber-300 px-2.5 py-0.5 rounded-full">
+                                원하는 코스를 클릭하세요
+                            </span>
+                        </div>
+
+                        <!-- 12개 코스 그리드 (4열 x 3행) -->
+                        <div id="course-grid-12" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 mb-3 max-h-64 overflow-y-auto pr-1">
+                            <!-- JS로 12개 코스 카드 생성 -->
+                        </div>
+                    </div>
+
+                    <!-- 선택된 코스 상세 미리보기 패널 -->
+                    <div class="bg-slate-900/90 rounded-xl p-3 border border-cyan-400/30 flex items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="text-[11px] font-bold text-cyan-300" id="preview-cup-name">🍄 버섯 컵 · 1코스</div>
+                            <div class="font-arcade text-lg sm:text-xl text-white" id="preview-course-title">🍄 버섯 서킷</div>
+                            <div class="text-xs text-slate-300" id="preview-course-desc">S자 코너와 고속 직선이 어우러진 정통 그랑프리 서킷</div>
+                        </div>
+                        <div class="shrink-0 bg-slate-950 border-2 border-white/20 rounded-xl p-1.5 flex flex-col items-center">
+                            <canvas id="course-preview-canvas" width="120" height="80" class="block"></canvas>
+                            <span class="text-[10px] text-slate-400 font-bold mt-0.5">코스 미니맵</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단 액션 버튼 영역 -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="btn-setup-ready" class="hidden btn-arcade sm:w-1/3 bg-indigo-600 hover:bg-indigo-500 text-white font-arcade text-lg py-3 rounded-2xl">
+                    ⬜ 조합 선택 완료 (준비)
+                </button>
+                <button id="btn-setup-launch" class="btn-arcade flex-1 bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-arcade text-xl sm:text-2xl py-3.5 rounded-2xl">
+                    🏁 레이스 출발!
+                </button>
+                <div id="setup-guest-wait-bar" class="hidden flex-1 bg-slate-900/90 border border-amber-400/40 rounded-2xl px-4 py-3 flex items-center justify-center text-center">
+                    <span class="text-xs sm:text-sm font-bold text-amber-300 animate-pulse">
+                        👑 방장이 12개 맵 중 코스를 고르고 최종 출발을 누르면 레이스가 시작됩니다!
+                    </span>
+                </div>
             </div>
         </div>
     </div>
@@ -427,6 +532,22 @@
             { id: 'pink',   name: '체리 핑크',   hex: 0xec4899, accent: 0xfce7f3, css: '#ec4899' }
         ];
 
+        const CHARACTERS = [
+            { id: 'mario',   icon: '🍄', name: '마리오스타', tag: '균형형',     speed: 3.2, accel: 3.2, drift: 3.1, hatHex: 0xef4444 },
+            { id: 'luigi',   icon: '⚡', name: '루이지볼트', tag: '가속·코너',  speed: 3.0, accel: 3.6, drift: 3.4, hatHex: 0x22c55e },
+            { id: 'peach',   icon: '👑', name: '피치로얄',   tag: '드리프트퀸', speed: 2.8, accel: 3.5, drift: 3.9, hatHex: 0xfacc15 },
+            { id: 'bowser',  icon: '🦖', name: '쿠파킹',     tag: '초고속파워', speed: 4.1, accel: 2.4, drift: 2.5, hatHex: 0xf97316 },
+            { id: 'yoshi',   icon: '🥚', name: '요시대시',   tag: '스타트특화', speed: 3.1, accel: 4.0, drift: 3.3, hatHex: 0x10b981 },
+            { id: 'waluigi', icon: '👾', name: '와루이지',   tag: '직선강자',   speed: 3.8, accel: 2.9, drift: 3.0, hatHex: 0xa855f7 }
+        ];
+
+        const KART_BODIES = [
+            { id: 'standard', icon: '🏎️', name: '스탠다드 카트', desc: '균형 잡힌 정통 프레임',       speed: 3.0, accel: 3.2, drift: 3.2, offroad: 0.55 },
+            { id: 'mach',     icon: '🚀', name: '마하 파이프',   desc: '초고속 에어로 포뮬러',       speed: 4.0, accel: 2.6, drift: 2.8, offroad: 0.48 },
+            { id: 'buggy',    icon: '🚜', name: '몬스터 버기',   desc: '거친 노면 돌파 & 고가속',    speed: 2.8, accel: 3.9, drift: 2.9, offroad: 0.82 },
+            { id: 'hover',    icon: '🛸', name: '네온 호버',     desc: '부드러운 드리프트 특화',     speed: 3.1, accel: 3.3, drift: 4.0, offroad: 0.62 }
+        ];
+
         const ITEMS = {
             mushroom: { icon: '🍄', name: '대시 버섯' },
             banana:   { icon: '🍌', name: '바나나 껍질' },
@@ -436,59 +557,144 @@
         const ITEM_KEYS = Object.keys(ITEMS);
 
         const COURSES = {
-            mushroom: {
-                id: 'mushroom',
-                name: '🍄 버섯 그랑프리',
-                isNight: false,
-                skyHex: 0x38bdf8,
-                fogHex: 0x7dd3fc,
-                groundHex: 0x16a34a,
-                roadHex: '#1e293b',
-                curbA: [0.94, 0.27, 0.27],
-                curbB: [0.98, 0.98, 0.98],
+            mushroom_1: {
+                id: 'mushroom_1', cup: '🍄 버섯 컵', name: '🍄 버섯 서킷', desc: 'S자 코너와 고속 직선이 어우러진 정통 서킷',
+                isNight: false, skyHex: 0x38bdf8, fogHex: 0x7dd3fc, groundHex: 0x16a34a, roadHex: '#1e293b',
+                curbA: [0.94, 0.27, 0.27], curbB: [0.98, 0.98, 0.98],
                 points: [
-                    new THREE.Vector3(0, 0, -140),
-                    new THREE.Vector3(95, 0, -135),
-                    new THREE.Vector3(155, 0, -70),
-                    new THREE.Vector3(145, 0, 20),
-                    new THREE.Vector3(75, 0, 55),
-                    new THREE.Vector3(130, 0, 115),
-                    new THREE.Vector3(60, 0, 160),
-                    new THREE.Vector3(-45, 0, 145),
-                    new THREE.Vector3(-125, 0, 100),
-                    new THREE.Vector3(-155, 0, 15),
-                    new THREE.Vector3(-90, 0, -35),
-                    new THREE.Vector3(-135, 0, -105),
+                    new THREE.Vector3(0, 0, -140), new THREE.Vector3(95, 0, -135), new THREE.Vector3(155, 0, -70),
+                    new THREE.Vector3(145, 0, 20), new THREE.Vector3(75, 0, 55), new THREE.Vector3(130, 0, 115),
+                    new THREE.Vector3(60, 0, 160), new THREE.Vector3(-45, 0, 145), new THREE.Vector3(-125, 0, 100),
+                    new THREE.Vector3(-155, 0, 15), new THREE.Vector3(-90, 0, -35), new THREE.Vector3(-135, 0, -105),
                     new THREE.Vector3(-75, 0, -145)
                 ]
             },
-            starlight: {
-                id: 'starlight',
-                name: '🌟 스타라이트 서킷',
-                isNight: true,
-                skyHex: 0x090d16,
-                fogHex: 0x1e1b4b,
-                groundHex: 0x0f172a,
-                roadHex: '#111827',
-                curbA: [0.22, 0.74, 0.97],
-                curbB: [0.96, 0.45, 0.71],
+            mushroom_2: {
+                id: 'mushroom_2', cup: '🍄 버섯 컵', name: '🏖️ 코코넛 비치', desc: '황금빛 해변가와 시원한 고속 오션 커브',
+                isNight: false, skyHex: 0x0ea5e9, fogHex: 0xbae6fd, groundHex: 0xfde047, roadHex: '#334155',
+                curbA: [0.02, 0.52, 0.78], curbB: [1.0, 1.0, 1.0],
                 points: [
-                    new THREE.Vector3(0, 0, -150),
-                    new THREE.Vector3(110, 0, -145),
-                    new THREE.Vector3(165, 0, -85),
-                    new THREE.Vector3(105, 0, -25),
-                    new THREE.Vector3(165, 0, 45),
-                    new THREE.Vector3(120, 0, 135),
-                    new THREE.Vector3(25, 0, 110),
-                    new THREE.Vector3(-25, 0, 160),
-                    new THREE.Vector3(-125, 0, 145),
-                    new THREE.Vector3(-165, 0, 65),
-                    new THREE.Vector3(-95, 0, 10),
-                    new THREE.Vector3(-155, 0, -65),
+                    new THREE.Vector3(0, 0, -155), new THREE.Vector3(120, 0, -140), new THREE.Vector3(175, 0, -50),
+                    new THREE.Vector3(160, 0, 75), new THREE.Vector3(80, 0, 150), new THREE.Vector3(-20, 0, 130),
+                    new THREE.Vector3(-110, 0, 155), new THREE.Vector3(-170, 0, 70), new THREE.Vector3(-150, 0, -55),
+                    new THREE.Vector3(-95, 0, -145)
+                ]
+            },
+            mushroom_3: {
+                id: 'mushroom_3', cup: '🍄 버섯 컵', name: '🍂 메이플 캐니언', desc: '가을 단풍 협곡을 가로지르는 연속 U턴 코스',
+                isNight: false, skyHex: 0xfb923c, fogHex: 0xfed7aa, groundHex: 0xb45309, roadHex: '#27272a',
+                curbA: [0.98, 0.45, 0.09], curbB: [0.99, 0.94, 0.54],
+                points: [
+                    new THREE.Vector3(0, 0, -145), new THREE.Vector3(105, 0, -145), new THREE.Vector3(150, 0, -80),
+                    new THREE.Vector3(70, 0, -40), new THREE.Vector3(155, 0, 25), new THREE.Vector3(135, 0, 125),
+                    new THREE.Vector3(35, 0, 155), new THREE.Vector3(-35, 0, 95), new THREE.Vector3(-115, 0, 145),
+                    new THREE.Vector3(-160, 0, 55), new THREE.Vector3(-110, 0, -35), new THREE.Vector3(-145, 0, -115),
+                    new THREE.Vector3(-75, 0, -145)
+                ]
+            },
+            mushroom_4: {
+                id: 'mushroom_4', cup: '🍄 버섯 컵', name: '🏰 피치 가든', desc: '화려한 왕실 정원의 대칭형 테크니컬 서킷',
+                isNight: false, skyHex: 0x60a5fa, fogHex: 0xdbeafe, groundHex: 0x22c55e, roadHex: '#1e293b',
+                curbA: [0.93, 0.28, 0.6], curbB: [1.0, 1.0, 1.0],
+                points: [
+                    new THREE.Vector3(0, 0, -140), new THREE.Vector3(90, 0, -140), new THREE.Vector3(145, 0, -90),
+                    new THREE.Vector3(110, 0, -20), new THREE.Vector3(155, 0, 60), new THREE.Vector3(100, 0, 145),
+                    new THREE.Vector3(0, 0, 115), new THREE.Vector3(-100, 0, 145), new THREE.Vector3(-155, 0, 60),
+                    new THREE.Vector3(-110, 0, -20), new THREE.Vector3(-145, 0, -90), new THREE.Vector3(-90, 0, -140)
+                ]
+            },
+            flower_1: {
+                id: 'flower_1', cup: '🌸 플라워 컵', name: '🏜️ 선셋 사막', desc: '황혼의 사막과 날카로운 헤어핀 코너 승부',
+                isNight: false, skyHex: 0xf43f5e, fogHex: 0xfda4af, groundHex: 0xd97706, roadHex: '#292524',
+                curbA: [0.96, 0.62, 0.04], curbB: [0.98, 0.98, 0.98],
+                points: [
+                    new THREE.Vector3(0, 0, -150), new THREE.Vector3(135, 0, -145), new THREE.Vector3(165, 0, -85),
+                    new THREE.Vector3(55, 0, -45), new THREE.Vector3(160, 0, 15), new THREE.Vector3(145, 0, 120),
+                    new THREE.Vector3(45, 0, 155), new THREE.Vector3(-65, 0, 130), new THREE.Vector3(-150, 0, 150),
+                    new THREE.Vector3(-165, 0, 35), new THREE.Vector3(-85, 0, -25), new THREE.Vector3(-145, 0, -120)
+                ]
+            },
+            flower_2: {
+                id: 'flower_2', cup: '🌸 플라워 컵', name: '❄️ 스노우 랜드', desc: '눈 덮인 설원 트랙과 드리프트 고속 코너',
+                isNight: false, skyHex: 0x7dd3fc, fogHex: 0xe0f2fe, groundHex: 0xf1f5f9, roadHex: '#1e3a8a',
+                curbA: [0.22, 0.74, 0.97], curbB: [1.0, 1.0, 1.0],
+                points: [
+                    new THREE.Vector3(0, 0, -145), new THREE.Vector3(110, 0, -135), new THREE.Vector3(160, 0, -60),
+                    new THREE.Vector3(120, 0, 30), new THREE.Vector3(150, 0, 115), new THREE.Vector3(65, 0, 160),
+                    new THREE.Vector3(-30, 0, 120), new THREE.Vector3(-115, 0, 150), new THREE.Vector3(-165, 0, 65),
+                    new THREE.Vector3(-125, 0, -20), new THREE.Vector3(-150, 0, -105), new THREE.Vector3(-80, 0, -145)
+                ]
+            },
+            flower_3: {
+                id: 'flower_3', cup: '🌸 플라워 컵', name: '🌿 정글 루인스', desc: '고대 밀림 유적을 관통하는 구불구불 테크니컬 코스',
+                isNight: false, skyHex: 0x34d399, fogHex: 0xa7f3d0, groundHex: 0x065f46, roadHex: '#1c1917',
+                curbA: [0.92, 0.7, 0.03], curbB: [0.06, 0.73, 0.51],
+                points: [
+                    new THREE.Vector3(0, 0, -140), new THREE.Vector3(85, 0, -145), new THREE.Vector3(145, 0, -100),
+                    new THREE.Vector3(90, 0, -45), new THREE.Vector3(155, 0, 15), new THREE.Vector3(95, 0, 80),
+                    new THREE.Vector3(140, 0, 145), new THREE.Vector3(25, 0, 155), new THREE.Vector3(-35, 0, 95),
+                    new THREE.Vector3(-120, 0, 135), new THREE.Vector3(-160, 0, 45), new THREE.Vector3(-95, 0, -20),
+                    new THREE.Vector3(-145, 0, -105), new THREE.Vector3(-75, 0, -145)
+                ]
+            },
+            flower_4: {
+                id: 'flower_4', cup: '🌸 플라워 컵', name: '🏙️ 메트로 하이웨이', desc: '화려한 도심 야경과 초장거리 부스트 직선 도로',
+                isNight: true, skyHex: 0x0f172a, fogHex: 0x1e293b, groundHex: 0x1e293b, roadHex: '#090d16',
+                curbA: [0.98, 0.8, 0.08], curbB: [0.94, 0.27, 0.27],
+                points: [
+                    new THREE.Vector3(0, 0, -160), new THREE.Vector3(145, 0, -160), new THREE.Vector3(175, 0, -90),
+                    new THREE.Vector3(175, 0, 90), new THREE.Vector3(145, 0, 160), new THREE.Vector3(20, 0, 160),
+                    new THREE.Vector3(-20, 0, 85), new THREE.Vector3(-145, 0, 155), new THREE.Vector3(-175, 0, 85),
+                    new THREE.Vector3(-175, 0, -85), new THREE.Vector3(-145, 0, -160)
+                ]
+            },
+            star_1: {
+                id: 'star_1', cup: '⭐ 스타 컵', name: '🌟 스타라이트 서킷', desc: '네온 야간 트랙과 연속 헤어핀 코너',
+                isNight: true, skyHex: 0x090d16, fogHex: 0x1e1b4b, groundHex: 0x0f172a, roadHex: '#111827',
+                curbA: [0.22, 0.74, 0.97], curbB: [0.96, 0.45, 0.71],
+                points: [
+                    new THREE.Vector3(0, 0, -150), new THREE.Vector3(110, 0, -145), new THREE.Vector3(165, 0, -85),
+                    new THREE.Vector3(105, 0, -25), new THREE.Vector3(165, 0, 45), new THREE.Vector3(120, 0, 135),
+                    new THREE.Vector3(25, 0, 110), new THREE.Vector3(-25, 0, 160), new THREE.Vector3(-125, 0, 145),
+                    new THREE.Vector3(-165, 0, 65), new THREE.Vector3(-95, 0, 10), new THREE.Vector3(-155, 0, -65),
                     new THREE.Vector3(-105, 0, -145)
+                ]
+            },
+            star_2: {
+                id: 'star_2', cup: '⭐ 스타 컵', name: '🌋 볼케이노 크레이터', desc: '용암 지대를 에워싸는 고난도 급커브 서킷',
+                isNight: true, skyHex: 0x450a0a, fogHex: 0x7f1d1d, groundHex: 0x1c1917, roadHex: '#18181b',
+                curbA: [0.98, 0.45, 0.09], curbB: [0.94, 0.27, 0.27],
+                points: [
+                    new THREE.Vector3(0, 0, -150), new THREE.Vector3(120, 0, -145), new THREE.Vector3(165, 0, -70),
+                    new THREE.Vector3(90, 0, -15), new THREE.Vector3(160, 0, 65), new THREE.Vector3(95, 0, 155),
+                    new THREE.Vector3(0, 0, 130), new THREE.Vector3(-95, 0, 155), new THREE.Vector3(-160, 0, 65),
+                    new THREE.Vector3(-90, 0, -15), new THREE.Vector3(-165, 0, -70), new THREE.Vector3(-120, 0, -145)
+                ]
+            },
+            star_3: {
+                id: 'star_3', cup: '⭐ 스타 컵', name: '☁️ 스카이 클라우드', desc: '구름 위 천공을 질주하는 초고속 와이드 트랙',
+                isNight: false, skyHex: 0x818cf8, fogHex: 0xc7d2fe, groundHex: 0xe0e7ff, roadHex: '#312e81',
+                curbA: [0.98, 0.8, 0.08], curbB: [0.38, 0.65, 0.98],
+                points: [
+                    new THREE.Vector3(0, 0, -155), new THREE.Vector3(135, 0, -140), new THREE.Vector3(175, 0, -35),
+                    new THREE.Vector3(145, 0, 95), new THREE.Vector3(55, 0, 160), new THREE.Vector3(-55, 0, 160),
+                    new THREE.Vector3(-145, 0, 95), new THREE.Vector3(-175, 0, -35), new THREE.Vector3(-135, 0, -140)
+                ]
+            },
+            star_4: {
+                id: 'star_4', cup: '⭐ 스타 컵', name: '🌈 레인보우 로드', desc: '모든 테크닉이 총동원되는 궁극의 최종 결전 서킷',
+                isNight: true, skyHex: 0x050814, fogHex: 0x1e1b4b, groundHex: 0x090d16, roadHex: '#1e1b4b',
+                curbA: [0.96, 0.45, 0.71], curbB: [0.22, 0.74, 0.97],
+                points: [
+                    new THREE.Vector3(0, 0, -160), new THREE.Vector3(125, 0, -155), new THREE.Vector3(175, 0, -90),
+                    new THREE.Vector3(115, 0, -35), new THREE.Vector3(175, 0, 35), new THREE.Vector3(135, 0, 135),
+                    new THREE.Vector3(45, 0, 165), new THREE.Vector3(0, 0, 95), new THREE.Vector3(-45, 0, 165),
+                    new THREE.Vector3(-135, 0, 135), new THREE.Vector3(-175, 0, 35), new THREE.Vector3(-115, 0, -35),
+                    new THREE.Vector3(-175, 0, -90), new THREE.Vector3(-125, 0, -155)
                 ]
             }
         };
+        const COURSE_LIST = Object.values(COURSES);
 
         // ==========================================
         // 2. Web Audio API 신디사이저 사운드 엔진
@@ -634,66 +840,61 @@
                 this.roomData = null;
                 this.remotePlayers = {};
                 this.lastSyncTime = 0;
-
-                // 웹/미리보기 전용 P2P(PeerJS) & 동일 브라우저 탭(BroadcastChannel) 상태
                 this.peer = null;
                 this.hostConn = null;
                 this.guestConns = new Map();
                 this.bc = null;
+                this._pendingJoinAck = null;
             }
 
             async init() {
                 const badge = document.getElementById('online-status-badge');
+
+                // 동일 브라우저(미리보기/새 탭) 실시간 통신용 BroadcastChannel 준비
+                if (typeof BroadcastChannel !== 'undefined') {
+                    this.bc = new BroadcastChannel('super-kart-3d-lobby');
+                    this.bc.onmessage = (ev) => this.handleWebMessage(ev.data, null);
+                }
+
+                // 클라우드 서버 설정이 존재하면 우선 연결, 없으면 웹·미리보기 서버로 자동 전환
                 try {
                     if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                        const firebaseConfig = typeof __firebase_config === 'string'
-                            ? JSON.parse(__firebase_config)
-                            : __firebase_config;
-                        const app = initializeApp(firebaseConfig);
-                        this.auth = getAuth(app);
-                        this.db = getFirestore(app);
+                        const firebaseConfig = JSON.parse(__firebase_config);
+                        if (firebaseConfig && firebaseConfig.apiKey) {
+                            const app = initializeApp(firebaseConfig);
+                            this.auth = getAuth(app);
+                            this.db = getFirestore(app);
 
-                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                            try {
+                            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                                 await signInWithCustomToken(this.auth, __initial_auth_token);
-                            } catch (tokenErr) {
+                            } else {
                                 await signInAnonymously(this.auth);
                             }
-                        } else {
-                            await signInAnonymously(this.auth);
-                        }
 
-                        if (this.auth.currentUser) {
                             this.user = this.auth.currentUser;
-                            this.transport = 'firebase';
-                            this.isReady = true;
-                            badge.textContent = '🟢 온라인 서버 연결됨';
-                            badge.className = 'text-xs bg-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded-full font-bold';
-                            return;
+                            if (this.user) {
+                                this.transport = 'firebase';
+                                this.isReady = true;
+                                if (badge) {
+                                    badge.textContent = '🟢 클라우드 서버 연결됨';
+                                    badge.className = 'text-xs bg-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded-full font-bold';
+                                }
+                                return;
+                            }
                         }
                     }
                 } catch (err) {
-                    console.warn('클라우드 서버 전환 -> 웹/미리보기 서버 활성화:', err);
+                    console.warn('클라우드 서버 대신 웹·미리보기 서버로 전환합니다:', err);
                 }
 
-                // 미리보기 또는 일반 웹 환경에서 즉시 작동하는 실시간 웹 서버 활성화
-                this.initWebServer();
-            }
-
-            initWebServer() {
-                const badge = document.getElementById('online-status-badge');
-                const uid = 'web_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-                this.user = { uid };
+                // 웹 및 미리보기(Preview) 환경용 하이브리드 P2P + 브로드캐스트 서버 활성화
+                this.user = { uid: 'web_' + Math.random().toString(36).slice(2, 10) };
                 this.transport = 'web';
                 this.isReady = true;
-
-                if (typeof BroadcastChannel !== 'undefined') {
-                    this.bc = new BroadcastChannel('superkart3d_web_server');
-                    this.bc.onmessage = (e) => this.handleWebMessage(e.data, null);
+                if (badge) {
+                    badge.textContent = '🟢 웹·미리보기 서버 연결됨';
+                    badge.className = 'text-xs bg-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded-full font-bold';
                 }
-
-                badge.textContent = '🟢 웹·미리보기 서버 연결됨';
-                badge.className = 'text-xs bg-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded-full font-bold';
             }
 
             getRoomRef(code) {
@@ -712,11 +913,14 @@
                 return collection(this.db, 'artifacts', this.appId, 'public', 'data', `kart_room_${code}_hazards`);
             }
 
-            createInitialPlayerState(uid, nickname, colorId, isHost) {
+            createInitialPlayerState(uid, nickname, colorId, isHost, characterId = 'mario', kartId = 'standard') {
                 return {
                     uid,
                     nickname,
                     colorId,
+                    characterId,
+                    kartId,
+                    isReadySetup: isHost,
                     isHost,
                     joinedAt: Date.now(),
                     x: 0, y: 0, z: 0, rotY: 0, speed: 0,
@@ -725,14 +929,35 @@
                 };
             }
 
-            async createRoom(nickname, colorId) {
+            async updateMyLoadout(fields) {
+                if (!this.isReady || !this.user || !this.roomCode) return;
+                if (this.transport === 'web') {
+                    if (this.isHost) {
+                        if (this.remotePlayers[this.user.uid]) {
+                            Object.assign(this.remotePlayers[this.user.uid], fields);
+                            this.broadcastWebPlayers();
+                            game.onPlayersUpdate(this.remotePlayers);
+                        }
+                    } else {
+                        const msg = { type: 'player_sync', code: this.roomCode, uid: this.user.uid, state: fields };
+                        if (this.hostConn && this.hostConn.open) this.hostConn.send(msg);
+                        if (this.bc) this.bc.postMessage(msg);
+                    }
+                    return;
+                }
+                try {
+                    await updateDoc(this.getPlayerDoc(this.roomCode, this.user.uid), fields);
+                } catch (e) {}
+            }
+
+            async createRoom(nickname, colorId, characterId = 'mario', kartId = 'standard') {
                 if (!this.isReady || !this.user) {
                     showToast('서버 초기화 중입니다. 잠시 후 다시 시도해주세요!', 'error');
                     return null;
                 }
 
                 if (this.transport === 'web') {
-                    return this.createWebRoom(nickname, colorId);
+                    return this.createWebRoom(nickname, colorId, characterId, kartId);
                 }
 
                 let code = '';
@@ -756,14 +981,14 @@
 
                 await setDoc(
                     this.getPlayerDoc(code, this.user.uid),
-                    this.createInitialPlayerState(this.user.uid, nickname, colorId, true)
+                    this.createInitialPlayerState(this.user.uid, nickname, colorId, true, characterId, kartId)
                 );
 
                 this.subscribeRoom(code);
                 return code;
             }
 
-            createWebRoom(nickname, colorId) {
+            createWebRoom(nickname, colorId, characterId = 'mario', kartId = 'standard') {
                 this.cleanupWebPeer();
                 const code = String(Math.floor(100000 + Math.random() * 900000));
                 this.roomCode = code;
@@ -777,7 +1002,7 @@
                     createdAt: Date.now()
                 };
                 this.remotePlayers = {
-                    [this.user.uid]: this.createInitialPlayerState(this.user.uid, nickname, colorId, true)
+                    [this.user.uid]: this.createInitialPlayerState(this.user.uid, nickname, colorId, true, characterId, kartId)
                 };
 
                 if (typeof window.Peer !== 'undefined') {
@@ -810,14 +1035,14 @@
                 return code;
             }
 
-            async joinRoom(code, nickname, colorId) {
+            async joinRoom(code, nickname, colorId, characterId = 'mario', kartId = 'standard') {
                 if (!this.isReady || !this.user) {
                     showToast('서버 연결을 준비 중입니다.', 'error');
                     return false;
                 }
 
                 if (this.transport === 'web') {
-                    return this.joinWebRoom(code, nickname, colorId);
+                    return this.joinWebRoom(code, nickname, colorId, characterId, kartId);
                 }
 
                 const roomRef = this.getRoomRef(code);
@@ -843,18 +1068,18 @@
 
                 await setDoc(
                     this.getPlayerDoc(code, this.user.uid),
-                    this.createInitialPlayerState(this.user.uid, nickname, colorId, this.isHost)
+                    this.createInitialPlayerState(this.user.uid, nickname, colorId, this.isHost, characterId, kartId)
                 );
 
                 this.subscribeRoom(code);
                 return true;
             }
 
-            joinWebRoom(code, nickname, colorId) {
+            joinWebRoom(code, nickname, colorId, characterId = 'mario', kartId = 'standard') {
                 this.cleanupWebPeer();
                 this.roomCode = code;
                 this.isHost = false;
-                const myState = this.createInitialPlayerState(this.user.uid, nickname, colorId, false);
+                const myState = this.createInitialPlayerState(this.user.uid, nickname, colorId, false, characterId, kartId);
 
                 return new Promise((resolve) => {
                     let settled = false;
@@ -934,6 +1159,7 @@
                     } else if (msg.type === 'player_sync') {
                         if (this.remotePlayers[msg.uid]) {
                             Object.assign(this.remotePlayers[msg.uid], msg.state);
+                            game.onPlayersUpdate(this.remotePlayers);
                             this.broadcastWebPlayers();
                         }
                     } else if (msg.type === 'hazard_add') {
@@ -1177,7 +1403,7 @@
                     return;
                 }
 
-                if (this.isReady && this.user && code) {
+                if (code && this.user) {
                     try {
                         await deleteDoc(this.getPlayerDoc(code, this.user.uid));
                         if (wasHost) {
@@ -1200,23 +1426,25 @@
         const mp = new MultiplayerManager();
 
         // ==========================================
-        // 4. 3D 카트 모델 & 트랙 빌더 (Three.js)
+        // 4. 3D 카트 모델 및 플레이어 이름표 빌더
         // ==========================================
-        function createLabelSprite(text, colorCss = '#ffffff') {
+        function createLabelSprite(text, colorCss) {
             const canvas = document.createElement('canvas');
             canvas.width = 256;
             canvas.height = 64;
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
             ctx.beginPath();
-            ctx.roundRect(16, 10, 224, 44, 22);
+            ctx.roundRect(12, 10, 232, 44, 22);
             ctx.fill();
-            ctx.lineWidth = 3;
+
             ctx.strokeStyle = colorCss;
+            ctx.lineWidth = 4;
             ctx.stroke();
 
-            ctx.font = 'bold 24px "Noto Sans KR", sans-serif';
             ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 24px "Noto Sans KR", sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(text, 128, 33);
@@ -1224,13 +1452,14 @@
             const tex = new THREE.CanvasTexture(canvas);
             const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
             const sprite = new THREE.Sprite(mat);
-            sprite.scale.set(4.2, 1.05, 1);
-            sprite.position.y = 2.6;
+            sprite.scale.set(4.5, 1.12, 1);
+            sprite.position.set(0, 2.75, 0);
             return sprite;
         }
 
-        function buildKartMesh(colorObj, nickname, isLocal = false) {
+        function buildKartMesh(colorObj, nickname, isLocal = false, characterId = 'mario', kartId = 'standard') {
             const group = new THREE.Group();
+            const charInfo = CHARACTERS.find(c => c.id === characterId) || CHARACTERS[0];
 
             // 차체 메인
             const bodyMat = new THREE.MeshStandardMaterial({
@@ -1243,24 +1472,54 @@
                 roughness: 0.4
             });
 
-            // 하단 섀시
-            const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.45, 2.8), bodyMat);
-            chassis.position.y = 0.55;
-            chassis.castShadow = true;
-            group.add(chassis);
-
-            // 프론트 노즈(범퍼)
-            const nose = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.35, 0.8), accentMat);
-            nose.position.set(0, 0.5, 1.5);
-            nose.castShadow = true;
-            group.add(nose);
+            // 카트 바디 타입별 외형 커스터마이징 (스탠다드 / 마하 파이프 / 몬스터 버기 / 네온 호버)
+            if (kartId === 'mach') {
+                const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.38, 3.1), bodyMat);
+                chassis.position.y = 0.5;
+                chassis.castShadow = true;
+                const nose = new THREE.Mesh(new THREE.ConeGeometry(0.65, 1.3, 6), accentMat);
+                nose.rotation.x = Math.PI / 2;
+                nose.position.set(0, 0.48, 2.0);
+                group.add(chassis, nose);
+            } else if (kartId === 'buggy') {
+                const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.55, 2.7), bodyMat);
+                chassis.position.y = 0.65;
+                chassis.castShadow = true;
+                const cage = new THREE.Mesh(
+                    new THREE.BoxGeometry(1.3, 0.75, 1.4),
+                    new THREE.MeshStandardMaterial({ color: 0x334155, wireframe: true })
+                );
+                cage.position.set(0, 1.25, -0.1);
+                group.add(chassis, cage);
+            } else if (kartId === 'hover') {
+                const chassis = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.35, 0.42, 16), bodyMat);
+                chassis.scale.set(0.85, 1, 1.35);
+                chassis.position.y = 0.56;
+                chassis.castShadow = true;
+                const neonRing = new THREE.Mesh(
+                    new THREE.TorusGeometry(1.15, 0.06, 8, 24),
+                    new THREE.MeshBasicMaterial({ color: 0x22d3ee })
+                );
+                neonRing.rotation.x = Math.PI / 2;
+                neonRing.scale.set(0.85, 1.35, 1);
+                neonRing.position.y = 0.42;
+                group.add(chassis, neonRing);
+            } else {
+                const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.45, 2.8), bodyMat);
+                chassis.position.y = 0.55;
+                chassis.castShadow = true;
+                const nose = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.35, 0.8), accentMat);
+                nose.position.set(0, 0.5, 1.5);
+                nose.castShadow = true;
+                group.add(chassis, nose);
+            }
 
             // 리어 스포일러 (날개)
             const wingPostL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.5, 0.2), accentMat);
             wingPostL.position.set(-0.55, 0.95, -1.25);
             const wingPostR = wingPostL.clone();
             wingPostR.position.x = 0.55;
-            const wing = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.12, 0.45), bodyMat);
+            const wing = new THREE.Mesh(new THREE.BoxGeometry(kartId === 'mach' ? 2.05 : 1.75, 0.12, 0.45), bodyMat);
             wing.position.set(0, 1.2, -1.3);
             wing.castShadow = true;
             group.add(wingPostL, wingPostR, wing);
@@ -1284,16 +1543,43 @@
             flameR.position.x = 0.4;
             group.add(flameL, flameR);
 
-            // 드라이버 (몸통 + 헬멧 + 바이저)
+            // 드라이버 (캐릭터별 헬멧/모자/왕관/뿔 커스터마이징)
             const driverGroup = new THREE.Group();
             const driverBody = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.42, 0.65, 12), accentMat);
             driverBody.position.set(0, 1.0, -0.1);
             driverGroup.add(driverBody);
 
-            const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 16), bodyMat);
+            const headMat = new THREE.MeshStandardMaterial({ color: charInfo.hatHex, roughness: 0.35 });
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 16), headMat);
             head.position.set(0, 1.52, -0.05);
             head.castShadow = true;
             driverGroup.add(head);
+
+            if (characterId === 'peach') {
+                const crown = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.24, 0.18, 0.24, 6),
+                    new THREE.MeshStandardMaterial({ color: 0xfef08a, metalness: 0.7, roughness: 0.2 })
+                );
+                crown.position.set(0, 1.96, -0.05);
+                driverGroup.add(crown);
+            } else if (characterId === 'bowser') {
+                const hornL = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.32, 8), accentMat);
+                hornL.position.set(-0.26, 1.86, 0.02);
+                hornL.rotation.z = 0.45;
+                const hornR = hornL.clone();
+                hornR.position.x = 0.26;
+                hornR.rotation.z = -0.45;
+                driverGroup.add(hornL, hornR);
+            } else if (characterId === 'yoshi') {
+                const crest = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.26, 0.45), new THREE.MeshStandardMaterial({ color: 0xf97316 }));
+                crest.position.set(0, 1.85, -0.15);
+                driverGroup.add(crest);
+            } else {
+                // 캡 챙 (마리오 / 루이지 / 와루이지)
+                const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.06, 14), headMat);
+                brim.position.set(0, 1.66, 0.12);
+                driverGroup.add(brim);
+            }
 
             const visor = new THREE.Mesh(
                 new THREE.BoxGeometry(0.56, 0.2, 0.35),
@@ -1347,16 +1633,16 @@
             steeringWheel.add(wheelRim, wheelSpoke, wheelCenter, topMarker);
             cockpitGroup.add(steeringWheel);
             group.add(cockpitGroup);
-
-            // 바퀴 4개 (앞바퀴는 조향 피벗 그룹 포함)
+            // 바퀴 4개 (몬스터 버기는 대형 타이어, 호버는 슬림 타이어 적용)
             const tireMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 });
             const rimMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.5 });
+            const wheelScale = kartId === 'buggy' ? 1.25 : (kartId === 'hover' ? 0.85 : 1.0);
 
             const createWheel = (isFront) => {
                 const pivot = new THREE.Group();
                 const wheelMesh = new THREE.Group();
-                const radius = isFront ? 0.38 : 0.46;
-                const width = isFront ? 0.32 : 0.4;
+                const radius = (isFront ? 0.38 : 0.46) * wheelScale;
+                const width = (isFront ? 0.32 : 0.4) * wheelScale;
 
                 const tire = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, width, 16), tireMat);
                 tire.rotation.z = Math.PI / 2;
@@ -1426,11 +1712,14 @@
                 this.dirLight = null;
 
                 // 게임 상태
-                this.mode = 'menu'; // 'menu', 'lobby', 'countdown', 'racing', 'finished'
+                this.mode = 'menu'; // 'menu', 'lobby', 'setup', 'countdown', 'racing', 'finished'
                 this.isMultiplayer = false;
                 this.difficulty = 'normal';
-                this.selectedCourseId = 'mushroom';
+                this.selectedCourseId = 'mushroom_1';
                 this.selectedColor = KART_COLORS[0];
+                this.selectedCharacter = CHARACTERS[0];
+                this.selectedKartBody = KART_BODIES[0];
+                this.isSetupReady = false;
                 this.nickname = '레이서' + Math.floor(10 + Math.random() * 89);
 
                 // 시점 모드 ('third' = 3인칭 기본, 'first' = 1인칭 운전석)
@@ -1529,8 +1818,8 @@
                 }
             }
 
-            buildTrack(courseId = 'mushroom') {
-                const course = COURSES[courseId] || COURSES.mushroom;
+            buildTrack(courseId = 'mushroom_1') {
+                const course = COURSES[courseId] || COURSES.mushroom_1;
                 this.selectedCourseId = course.id;
 
                 // 기존 트랙 월드 오브젝트 초기화
@@ -1993,13 +2282,32 @@
             // ==========================================
             // 6. 레이스 초기화 및 시작
             // ==========================================
+            getCombinedStats(charId, kartId) {
+                const c = CHARACTERS.find(x => x.id === charId) || CHARACTERS[0];
+                const k = KART_BODIES.find(x => x.id === kartId) || KART_BODIES[0];
+                return {
+                    speed: (c.speed + k.speed) / 2,
+                    accel: (c.accel + k.accel) / 2,
+                    drift: (c.drift + k.drift) / 2,
+                    offroad: k.offroad
+                };
+            }
+
             startSinglePlayer() {
                 sound.init();
                 this.isMultiplayer = false;
                 this.clearRaceEntities();
 
                 const racers = [
-                    { uid: 'local', nickname: this.nickname, color: this.selectedColor, isLocal: true, isAI: false }
+                    {
+                        uid: 'local',
+                        nickname: this.nickname,
+                        color: this.selectedColor,
+                        characterId: this.selectedCharacter.id,
+                        kartId: this.selectedKartBody.id,
+                        isLocal: true,
+                        isAI: false
+                    }
                 ];
 
                 const aiNames = ['마리오봇', '루이지봇', '피치봇', '쿠파봇', '요시봇'];
@@ -2010,6 +2318,8 @@
                         uid: `ai_${i}`,
                         nickname: aiNames[i],
                         color: availableColors[i % availableColors.length],
+                        characterId: CHARACTERS[(i + 1) % CHARACTERS.length].id,
+                        kartId: KART_BODIES[i % KART_BODIES.length].id,
                         isLocal: false,
                         isAI: true
                     });
@@ -2030,6 +2340,8 @@
                     uid: p.uid,
                     nickname: p.nickname,
                     color: KART_COLORS.find(c => c.id === p.colorId) || KART_COLORS[0],
+                    characterId: p.characterId || 'mario',
+                    kartId: p.kartId || 'standard',
                     isLocal: p.uid === mp.user?.uid,
                     isAI: false
                 }));
@@ -2042,6 +2354,8 @@
                             uid: `ai_${botIdx}`,
                             nickname: aiNames[botIdx % aiNames.length],
                             color: KART_COLORS[(racers.length + 1) % KART_COLORS.length],
+                            characterId: CHARACTERS[(racers.length + 1) % CHARACTERS.length].id,
+                            kartId: KART_BODIES[botIdx % KART_BODIES.length].id,
                             isLocal: false,
                             isAI: true
                         });
@@ -2076,8 +2390,10 @@
                 const baseAngle = Math.atan2(startSample.tangent.x, startSample.tangent.z);
 
                 racers.forEach((r, idx) => {
-                    const visual = buildKartMesh(r.color, r.nickname, r.isLocal);
+                    const visual = buildKartMesh(r.color, r.nickname, r.isLocal, r.characterId, r.kartId);
                     this.scene.add(visual.group);
+
+                    const stats = this.getCombinedStats(r.characterId, r.kartId);
 
                     // 2열 출발 그리드 배치
                     const row = Math.floor(idx / 2);
@@ -2099,6 +2415,9 @@
                         uid: r.uid,
                         nickname: r.nickname,
                         color: r.color,
+                        characterId: r.characterId,
+                        kartId: r.kartId,
+                        stats,
                         isLocal: r.isLocal,
                         isAI: r.isAI,
                         visual,
@@ -2309,8 +2628,8 @@
                 const dt = Math.min((now - this.lastFrameTime) / 1000, 0.05);
                 this.lastFrameTime = now;
 
-                if (this.mode === 'menu' || this.mode === 'lobby') {
-                    // 타이틀 화면 회전 카메라 연출
+                if (this.mode === 'menu' || this.mode === 'lobby' || this.mode === 'setup') {
+                    // 타이틀/대기실/조합 선택 화면 회전 카메라 연출
                     const t = now * 0.00018;
                     this.camera.position.set(Math.cos(t) * 165, 55, Math.sin(t) * 165);
                     this.camera.lookAt(0, 0, 0);
@@ -2508,19 +2827,21 @@
                 // 스핀아웃 중이면 조작 제한
                 if (kart.spinTimer > 0) {
                     throttle = 0;
-                    steerInput = 0;
+                    steerInput = 0.7;
                     driftPressed = false;
                 }
 
-                // 최고 속도 계산
-                let maxSpeed = 52;
+                // 최고 속도 계산 (캐릭터 + 카트 스탯 반영)
+                const st = kart.stats || { speed: 3.0, accel: 3.0, drift: 3.0, offroad: 0.55 };
+                let maxSpeed = 47.5 + st.speed * 1.55;
                 if (kart.isAI && !kart.finished) maxSpeed *= kart.aiSpeedFactor;
                 if (kart.boostTimer > 0) maxSpeed = 76;
                 if (kart.starTimer > 0) maxSpeed = 72;
 
                 // 가속/감속 물리
                 if (throttle > 0) {
-                    const accel = kart.boostTimer > 0 ? 68 : 38;
+                    const baseAccel = 31 + st.accel * 2.3;
+                    const accel = kart.boostTimer > 0 ? 68 : baseAccel;
                     kart.speed += accel * dt;
                 } else if (throttle < 0) {
                     kart.speed -= 45 * dt;
@@ -2551,8 +2872,9 @@
                         kart.driftCharge = 0;
                         kart.driftLevel = 0;
                     } else {
-                        // 드리프트 충전 (코너 안쪽으로 꺾을수록 빠르게 충전)
-                        const bonus = (Math.sign(steerInput) === kart.driftDir) ? 1.45 : 0.85;
+                        // 드리프트 충전 (코너 안쪽으로 꺾을수록 + 드리프트 스탯이 높을수록 빠르게 충전)
+                        const driftStatMult = 0.82 + st.drift * 0.06;
+                        const bonus = ((Math.sign(steerInput) === kart.driftDir) ? 1.45 : 0.85) * driftStatMult;
                         kart.driftCharge += dt * bonus;
                         if (kart.driftCharge > 1.65) kart.driftLevel = 2;
                         else if (kart.driftCharge > 0.7) kart.driftLevel = 1;
@@ -2573,12 +2895,13 @@
                 // 조향 회전 계산
                 const speedFactor = Math.min(1, Math.abs(kart.speed) / 14);
                 const reverseSign = kart.speed >= -0.1 ? 1 : -1;
+                const turnRate = 1.9 + st.drift * 0.075;
                 if (kart.isDrifting) {
                     const effectiveSteer = kart.driftDir * 0.75 + steerInput * 0.55;
-                    kart.rotY += effectiveSteer * 2.15 * dt;
+                    kart.rotY += effectiveSteer * (turnRate + 0.05) * dt;
                     kart.steerAngle = effectiveSteer * 0.45;
                 } else {
-                    kart.rotY += steerInput * 2.1 * speedFactor * reverseSign * dt;
+                    kart.rotY += steerInput * turnRate * speedFactor * reverseSign * dt;
                     kart.steerAngle = steerInput * 0.42;
                 }
 
@@ -2593,9 +2916,9 @@
                 const wallLimit = halfRoad + 1.5;
 
                 if (distFromCenter > halfRoad) {
-                    // 연석 접촉 시 살짝 감속
+                    // 연석 접촉 시 감속 (몬스터 버기 등 오프로드 스탯에 따라 감속 완화)
                     if (kart.boostTimer <= 0 && kart.starTimer <= 0) {
-                        kart.speed *= Math.pow(0.55, dt);
+                        kart.speed *= Math.pow(st.offroad, dt);
                     }
                     // 3D 가드레일 벽면 물리 슬라이딩 충돌
                     if (distFromCenter > wallLimit) {
@@ -2629,6 +2952,35 @@
                 this.updateKartVisuals(kart, dt);
                 if (kart.isLocal) {
                     sound.updateEngine(kart.speed / 55, kart.isDrifting, kart.driftLevel, this.mode === 'racing');
+                }
+            }
+
+            checkKartCollisions() {
+                for (let i = 0; i < this.karts.length; i++) {
+                    for (let j = i + 1; j < this.karts.length; j++) {
+                        const a = this.karts[i];
+                        const b = this.karts[j];
+                        const diff = a.pos.clone().sub(b.pos);
+                        diff.y = 0;
+                        const dist = diff.length();
+                        const minDist = 2.35;
+
+                        if (dist > 0.001 && dist < minDist) {
+                            const push = diff.normalize().multiplyScalar((minDist - dist) * 0.5);
+                            a.pos.add(push);
+                            b.pos.sub(push);
+
+                            if (a.starTimer > 0 && b.starTimer <= 0 && b.spinTimer <= 0) {
+                                b.spinTimer = 1.3;
+                                b.speed *= 0.4;
+                                if (b.isLocal) sound.playHit();
+                            } else if (b.starTimer > 0 && a.starTimer <= 0 && a.spinTimer <= 0) {
+                                a.spinTimer = 1.3;
+                                a.speed *= 0.4;
+                                if (a.isLocal) sound.playHit();
+                            }
+                        }
+                    }
                 }
             }
 
@@ -2928,15 +3280,11 @@
             onRoomStateUpdate(roomData, prevStatus) {
                 if (roomData.status === 'waiting') {
                     this.mode = 'lobby';
+                    this.isSetupReady = false;
                     showScreen('screen-lobby');
                     document.getElementById('btn-rearview').classList.add('hidden');
                     document.getElementById('btn-camera-view').classList.add('hidden');
                     document.getElementById('lobby-room-code').textContent = roomData.code;
-
-                    if (roomData.courseId && COURSES[roomData.courseId] && this.selectedCourseId !== roomData.courseId) {
-                        this.buildTrack(roomData.courseId);
-                    }
-                    syncLobbyCourseUI(roomData.courseId || 'mushroom');
 
                     if (mp.isHost) {
                         document.getElementById('lobby-host-controls').classList.remove('hidden');
@@ -2947,11 +3295,19 @@
                         document.getElementById('lobby-guest-wait').classList.remove('hidden');
                         document.getElementById('lobby-role-label').textContent = '게스트 대기 중';
                     }
+                } else if (roomData.status === 'setup') {
+                    this.mode = 'setup';
+                    openSetupScreen(true);
+                    const cid = roomData.courseId || this.selectedCourseId || 'mushroom_1';
+                    if (COURSES[cid] && this.selectedCourseId !== cid) {
+                        this.buildTrack(cid);
+                    }
+                    selectCourseUI(cid);
                 } else if (roomData.status === 'racing' && prevStatus !== 'racing') {
                     if (roomData.courseId && this.selectedCourseId !== roomData.courseId) {
                         this.buildTrack(roomData.courseId);
                     }
-                    // 방장이 레이스 시작을 눌렀을 때 모든 클라이언트 동시 출발!
+                    // 방장이 최종 출발을 눌렀을 때 모든 클라이언트 동시 출발!
                     this.startMultiplayerRace(mp.remotePlayers, roomData.fillBots);
                 }
             }
@@ -2971,12 +3327,38 @@
                                 <span class="font-bold text-sm text-white">${escapeHtml(p.nickname)} ${isMe ? '<span class="text-cyan-300 text-xs">(나)</span>' : ''}</span>
                             </div>
                             <div class="flex items-center gap-2">
-                                <span class="text-xs text-slate-400">${colorObj.name}</span>
+                                <span class="text-xs text-slate-400">대기 중</span>
                                 ${p.isHost ? '<span class="bg-amber-400 text-slate-950 font-black text-[10px] px-2 py-0.5 rounded-full">방장</span>' : ''}
                             </div>
                         </div>
                     `;
                 }).join('');
+
+                // 조합 & 맵 선택 화면의 참가자 실시간 조합 현황 갱신
+                const rosterEl = document.getElementById('setup-mp-roster-list');
+                if (rosterEl) {
+                    rosterEl.innerHTML = list.map(p => {
+                        const cObj = CHARACTERS.find(c => c.id === p.characterId) || CHARACTERS[0];
+                        const kObj = KART_BODIES.find(k => k.id === p.kartId) || KART_BODIES[0];
+                        const colObj = KART_COLORS.find(c => c.id === p.colorId) || KART_COLORS[0];
+                        const readyBadge = (p.isHost || p.isReadySetup)
+                            ? '<span class="text-[10px] bg-emerald-500/30 text-emerald-300 px-1.5 py-0.5 rounded font-bold">준비완료</span>'
+                            : '<span class="text-[10px] bg-amber-500/30 text-amber-300 px-1.5 py-0.5 rounded font-bold">고르는중</span>';
+                        return `
+                            <div class="bg-slate-800/90 border border-white/15 rounded-xl p-2 flex flex-col gap-1">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-bold text-[11px] text-white truncate">${escapeHtml(p.nickname)}</span>
+                                    ${readyBadge}
+                                </div>
+                                <div class="flex items-center gap-1.5 text-xs">
+                                    <span class="w-3 h-3 rounded-full shrink-0 border border-white" style="background:${colObj.css}"></span>
+                                    <span>${cObj.icon}${kObj.icon}</span>
+                                    <span class="text-[10px] text-slate-300 truncate">${cObj.name}</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
 
                 // 완주 결과 화면이 열려 있다면 실시간 순위 갱신
                 if (this.mode === 'finished') {
@@ -3070,7 +3452,7 @@
         // 11. UI 유틸리티 및 버튼 이벤트 연결
         // ==========================================
         function showScreen(screenId) {
-            ['screen-menu', 'screen-lobby', 'screen-hud', 'screen-results'].forEach(id => {
+            ['screen-menu', 'screen-lobby', 'screen-setup', 'screen-hud', 'screen-results'].forEach(id => {
                 document.getElementById(id).classList.add('hidden');
             });
             document.getElementById(screenId).classList.remove('hidden');
@@ -3104,16 +3486,15 @@
         const game = new KartGame();
         mp.init();
 
-        // 코스 레이아웃 2D 미리보기 렌더링 함수
-        function renderCoursePreview(courseId) {
-            const canvas = document.getElementById('course-preview-canvas');
+        // 코스 미니맵 그리기 공용 헬퍼
+        function drawCourseShapeToCanvas(canvas, courseId, lineWidth = 5) {
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            const course = COURSES[courseId] || COURSES.mushroom;
+            const course = COURSES[courseId] || COURSES.mushroom_1;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             const curve = new THREE.CatmullRomCurve3(course.points, true, 'catmullrom', 0.5);
-            const pts = curve.getPoints(120);
+            const pts = curve.getPoints(100);
 
             let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
             pts.forEach(p => {
@@ -3123,7 +3504,7 @@
                 if (p.z > maxZ) maxZ = p.z;
             });
 
-            const pad = 12;
+            const pad = Math.max(8, lineWidth + 4);
             const scale = Math.min((canvas.width - pad * 2) / (maxX - minX), (canvas.height - pad * 2) / (maxZ - minZ));
             const offX = (canvas.width - (maxX - minX) * scale) / 2 - minX * scale;
             const offZ = (canvas.height - (maxZ - minZ) * scale) / 2 - minZ * scale;
@@ -3136,59 +3517,194 @@
                 else ctx.lineTo(x, y);
             });
             ctx.closePath();
-            ctx.lineWidth = 6;
+            ctx.lineWidth = lineWidth;
             ctx.strokeStyle = course.isNight ? '#38bdf8' : '#facc15';
             ctx.stroke();
 
-            // 출발선 점 표시
             const sx = pts[0].x * scale + offX;
             const sy = pts[0].z * scale + offZ;
             ctx.fillStyle = '#ef4444';
             ctx.beginPath();
-            ctx.arc(sx, sy, 4, 0, Math.PI * 2);
+            ctx.arc(sx, sy, Math.max(2.5, lineWidth * 0.65), 0, Math.PI * 2);
             ctx.fill();
         }
 
-        function syncLobbyCourseUI(courseId) {
-            const course = COURSES[courseId] || COURSES.mushroom;
-            const guestInfo = document.getElementById('lobby-guest-course-info');
-            if (guestInfo) guestInfo.textContent = `선택된 코스: ${course.name}`;
+        function renderCoursePreview(courseId) {
+            const canvas = document.getElementById('course-preview-canvas');
+            drawCourseShapeToCanvas(canvas, courseId, 6);
+        }
 
-            document.querySelectorAll('.lobby-course-btn').forEach(btn => {
-                const active = btn.dataset.course === courseId;
-                btn.className = active
-                    ? 'lobby-course-btn bg-amber-500 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg'
-                    : 'lobby-course-btn bg-slate-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg';
+        function selectCourseUI(courseId) {
+            const course = COURSES[courseId] || COURSES.mushroom_1;
+            const idx = COURSE_LIST.findIndex(c => c.id === course.id);
+            document.getElementById('preview-cup-name').textContent = `${course.cup} · ${(idx % 4) + 1}코스`;
+            document.getElementById('preview-course-title').textContent = course.name;
+            document.getElementById('preview-course-desc').textContent = course.desc;
+            renderCoursePreview(course.id);
+
+            document.querySelectorAll('.course-card-12').forEach(card => {
+                const isSel = card.dataset.course === course.id;
+                card.className = isSel
+                    ? 'course-card-12 bg-amber-500/25 border-2 border-amber-400 rounded-xl p-2 text-left transition flex flex-col items-center'
+                    : 'course-card-12 bg-slate-900/85 border border-slate-700 hover:border-slate-500 rounded-xl p-2 text-left transition flex flex-col items-center';
             });
         }
 
-        renderCoursePreview('mushroom');
+        // 12개 서킷 카드 생성
+        const courseGrid12 = document.getElementById('course-grid-12');
+        COURSE_LIST.forEach((c) => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.dataset.course = c.id;
+            card.className = 'course-card-12 bg-slate-900/85 border border-slate-700 rounded-xl p-2 text-left transition flex flex-col items-center';
 
-        // 메인 메뉴 코스 선택 버튼
-        document.querySelectorAll('.course-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const cid = btn.dataset.course;
-                game.buildTrack(cid);
-                renderCoursePreview(cid);
-                document.querySelectorAll('.course-btn').forEach(b => {
-                    const isSel = b.dataset.course === cid;
-                    b.className = isSel
-                        ? 'course-btn text-left bg-amber-500/25 border-2 border-amber-400 rounded-xl p-2.5 transition'
-                        : 'course-btn text-left bg-slate-900/80 border border-slate-600 hover:bg-slate-800 rounded-xl p-2.5 transition';
-                });
+            const miniCanvas = document.createElement('canvas');
+            miniCanvas.width = 64;
+            miniCanvas.height = 42;
+            miniCanvas.className = 'block mb-1';
+            drawCourseShapeToCanvas(miniCanvas, c.id, 3);
+
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'font-bold text-[11px] text-white text-center leading-tight line-clamp-1 w-full';
+            titleDiv.textContent = c.name;
+
+            const cupDiv = document.createElement('div');
+            cupDiv.className = 'text-[9px] text-slate-400 mt-0.5';
+            cupDiv.textContent = c.cup;
+
+            card.appendChild(miniCanvas);
+            card.appendChild(titleDiv);
+            card.appendChild(cupDiv);
+
+            card.addEventListener('click', async () => {
+                if (game.isMultiplayer && !mp.isHost) {
+                    showToast('멀티플레이에서는 방장만 12개 맵 중 코스를 선택할 수 있습니다!', 'error');
+                    return;
+                }
+                game.buildTrack(c.id);
+                selectCourseUI(c.id);
+                if (game.isMultiplayer && mp.isHost) {
+                    await mp.updateRoomStatus('setup', { courseId: c.id });
+                }
             });
+
+            courseGrid12.appendChild(card);
         });
 
-        // 대기실 방장 코스 변경 버튼
-        document.querySelectorAll('.lobby-course-btn').forEach(btn => {
+        // 조합 종합 능력치 UI 갱신
+        function updateLoadoutStatsUI() {
+            const st = game.getCombinedStats(game.selectedCharacter.id, game.selectedKartBody.id);
+            document.getElementById('selected-char-tag').textContent = `${game.selectedCharacter.icon} ${game.selectedCharacter.name}`;
+            document.getElementById('selected-kart-tag').textContent = `${game.selectedKartBody.icon} ${game.selectedKartBody.name}`;
+
+            document.getElementById('stat-bar-speed').style.width = `${(st.speed / 5) * 100}%`;
+            document.getElementById('stat-val-speed').textContent = st.speed.toFixed(1);
+            document.getElementById('stat-bar-accel').style.width = `${(st.accel / 5) * 100}%`;
+            document.getElementById('stat-val-accel').textContent = st.accel.toFixed(1);
+            document.getElementById('stat-bar-drift').style.width = `${(st.drift / 5) * 100}%`;
+            document.getElementById('stat-val-drift').textContent = st.drift.toFixed(1);
+
+            let synergy = '올라운더 밸런스';
+            if (st.speed >= 3.7) synergy = '🔥 최고속도 직선 강자';
+            else if (st.accel >= 3.7) synergy = '⚡ 폭발적 초반 가속';
+            else if (st.drift >= 3.6) synergy = '🌀 초정밀 드리프트 마스터';
+            document.getElementById('combo-synergy-text').textContent = synergy;
+        }
+
+        // 캐릭터 선택 UI 생성
+        const charPicker = document.getElementById('character-picker');
+        CHARACTERS.forEach((ch, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `char-btn rounded-xl p-2 text-center transition border-2 ${idx === 0 ? 'bg-amber-500/25 border-amber-400' : 'bg-slate-900/85 border-slate-700 hover:border-slate-500'}`;
+            btn.innerHTML = `
+                <div class="text-xl leading-none mb-1">${ch.icon}</div>
+                <div class="font-bold text-[11px] text-white truncate">${ch.name}</div>
+                <div class="text-[9px] text-slate-400">${ch.tag}</div>
+            `;
             btn.addEventListener('click', async () => {
-                if (!mp.isHost) return;
-                const cid = btn.dataset.course;
-                game.buildTrack(cid);
-                syncLobbyCourseUI(cid);
-                await mp.updateRoomStatus('waiting', { courseId: cid });
+                game.selectedCharacter = ch;
+                Array.from(charPicker.children).forEach((el, i) => {
+                    el.className = `char-btn rounded-xl p-2 text-center transition border-2 ${i === idx ? 'bg-amber-500/25 border-amber-400' : 'bg-slate-900/85 border-slate-700 hover:border-slate-500'}`;
+                });
+                updateLoadoutStatsUI();
+                if (game.isMultiplayer) {
+                    await mp.updateMyLoadout({ characterId: ch.id });
+                }
             });
+            charPicker.appendChild(btn);
         });
+
+        // 카트 바디 선택 UI 생성
+        const kartPicker = document.getElementById('kart-picker');
+        KART_BODIES.forEach((kb, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `kart-btn rounded-xl p-2 text-left transition border-2 flex items-center gap-2 ${idx === 0 ? 'bg-emerald-500/25 border-emerald-400' : 'bg-slate-900/85 border-slate-700 hover:border-slate-500'}`;
+            btn.innerHTML = `
+                <span class="text-xl shrink-0">${kb.icon}</span>
+                <div class="min-w-0">
+                    <div class="font-bold text-[11px] text-white truncate">${kb.name}</div>
+                    <div class="text-[9px] text-slate-400 truncate">${kb.desc}</div>
+                </div>
+            `;
+            btn.addEventListener('click', async () => {
+                game.selectedKartBody = kb;
+                Array.from(kartPicker.children).forEach((el, i) => {
+                    el.className = `kart-btn rounded-xl p-2 text-left transition border-2 flex items-center gap-2 ${i === idx ? 'bg-emerald-500/25 border-emerald-400' : 'bg-slate-900/85 border-slate-700 hover:border-slate-500'}`;
+                });
+                updateLoadoutStatsUI();
+                if (game.isMultiplayer) {
+                    await mp.updateMyLoadout({ kartId: kb.id });
+                }
+            });
+            kartPicker.appendChild(btn);
+        });
+
+        function openSetupScreen(isMultiplayer) {
+            game.isMultiplayer = isMultiplayer;
+            game.mode = 'setup';
+            showScreen('screen-setup');
+            selectCourseUI(game.selectedCourseId);
+            updateLoadoutStatsUI();
+
+            const rosterBox = document.getElementById('setup-mp-roster');
+            const readyBtn = document.getElementById('btn-setup-ready');
+            const launchBtn = document.getElementById('btn-setup-launch');
+            const guestWaitBar = document.getElementById('setup-guest-wait-bar');
+            const permBadge = document.getElementById('setup-map-permission-badge');
+            const modeBadge = document.getElementById('setup-mode-badge');
+
+            if (!isMultiplayer) {
+                rosterBox.classList.add('hidden');
+                readyBtn.classList.add('hidden');
+                guestWaitBar.classList.add('hidden');
+                launchBtn.classList.remove('hidden');
+                launchBtn.textContent = '🏁 레이스 출발!';
+                permBadge.textContent = '12개 맵 중 자유 선택';
+                modeBadge.textContent = '🏎️ 혼자 하기 커스텀';
+            } else {
+                rosterBox.classList.remove('hidden');
+                if (mp.isHost) {
+                    readyBtn.classList.add('hidden');
+                    guestWaitBar.classList.add('hidden');
+                    launchBtn.classList.remove('hidden');
+                    launchBtn.textContent = '🏁 전원 레이스 출발!';
+                    permBadge.textContent = '👑 방장 권한: 12개 맵 선택 가능';
+                    modeBadge.textContent = `👑 방장 · 방 코드 ${mp.roomCode}`;
+                } else {
+                    game.isSetupReady = false;
+                    readyBtn.classList.remove('hidden');
+                    readyBtn.textContent = '⬜ 조합 선택 완료 (준비)';
+                    readyBtn.className = 'btn-arcade sm:w-1/3 bg-indigo-600 hover:bg-indigo-500 text-white font-arcade text-lg py-3 rounded-2xl';
+                    launchBtn.classList.add('hidden');
+                    guestWaitBar.classList.remove('hidden');
+                    permBadge.textContent = '👀 방장이 맵을 고르는 중...';
+                    modeBadge.textContent = `🎮 참가자 · 방 코드 ${mp.roomCode}`;
+                }
+                game.onPlayersUpdate(mp.remotePlayers);
+            }
+        }
 
         // 닉네임 및 색상 선택 UI 렌더링
         const nickInput = document.getElementById('input-nickname');
@@ -3202,14 +3718,17 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.title = c.name;
-            btn.className = `w-9 h-9 rounded-full transition transform hover:scale-110 ${idx === 0 ? 'ring-4 ring-white scale-110' : 'opacity-80'}`;
+            btn.className = `w-8 h-8 rounded-full transition transform hover:scale-110 ${idx === 0 ? 'ring-4 ring-white scale-110' : 'opacity-80'}`;
             btn.style.backgroundColor = c.css;
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', async () => {
                 game.selectedColor = c;
                 Array.from(colorPicker.children).forEach(el => {
-                    el.className = 'w-9 h-9 rounded-full transition transform hover:scale-110 opacity-80';
+                    el.className = 'w-8 h-8 rounded-full transition transform hover:scale-110 opacity-80';
                 });
-                btn.className = 'w-9 h-9 rounded-full transition transform scale-110 ring-4 ring-white';
+                btn.className = 'w-8 h-8 rounded-full transition transform scale-110 ring-4 ring-white';
+                if (game.isMultiplayer) {
+                    await mp.updateMyLoadout({ colorId: c.id });
+                }
             });
             colorPicker.appendChild(btn);
         });
@@ -3232,10 +3751,11 @@
             soundBtn.textContent = isMuted ? '🔇 음소거' : '🔊 소리 켜짐';
         });
 
-        // 혼자 하기 시작
+        // 혼자 하기 -> 캐릭터·카트·12개 맵 선택 화면으로 이동
         document.getElementById('btn-start-single').addEventListener('click', () => {
+            sound.init();
             game.nickname = nickInput.value.trim() || '레이서';
-            game.startSinglePlayer();
+            openSetupScreen(false);
         });
 
         // 방 만들기 (6자리 코드 생성)
@@ -3245,7 +3765,7 @@
             const btn = document.getElementById('btn-create-room');
             btn.disabled = true;
             btn.textContent = '방 생성 중...';
-            await mp.createRoom(game.nickname, game.selectedColor.id);
+            await mp.createRoom(game.nickname, game.selectedColor.id, game.selectedCharacter.id, game.selectedKartBody.id);
             btn.disabled = false;
             btn.textContent = '+ 새 방 만들기';
         });
@@ -3308,10 +3828,47 @@
             game.returnToMenu();
         });
 
-        // 방장 레이스 시작 버튼
-        document.getElementById('btn-host-start-race').addEventListener('click', async () => {
+        // 방장 대기실 시작 버튼 -> 전원 조합 & 12개 맵 선택 단계로 전환
+        document.getElementById('btn-host-to-setup').addEventListener('click', async () => {
             const fillBots = document.getElementById('toggle-fill-bots').checked;
-            await mp.updateRoomStatus('racing', { fillBots });
+            await mp.updateRoomStatus('setup', { fillBots, courseId: game.selectedCourseId });
+        });
+
+        // 조합 & 맵 선택 화면 버튼들
+        document.getElementById('btn-setup-back').addEventListener('click', async () => {
+            if (game.isMultiplayer) {
+                if (mp.isHost) {
+                    await mp.updateRoomStatus('waiting');
+                } else {
+                    await mp.leaveRoom();
+                    game.returnToMenu();
+                }
+            } else {
+                game.returnToMenu();
+            }
+        });
+
+        document.getElementById('btn-setup-ready').addEventListener('click', async () => {
+            if (!game.isMultiplayer || mp.isHost) return;
+            game.isSetupReady = !game.isSetupReady;
+            const btn = document.getElementById('btn-setup-ready');
+            if (game.isSetupReady) {
+                btn.textContent = '✅ 준비 완료! (취소하려면 클릭)';
+                btn.className = 'btn-arcade sm:w-1/3 bg-emerald-500 text-slate-950 font-arcade text-lg py-3 rounded-2xl';
+            } else {
+                btn.textContent = '⬜ 조합 선택 완료 (준비)';
+                btn.className = 'btn-arcade sm:w-1/3 bg-indigo-600 hover:bg-indigo-500 text-white font-arcade text-lg py-3 rounded-2xl';
+            }
+            await mp.updateMyLoadout({ isReadySetup: game.isSetupReady });
+        });
+
+        document.getElementById('btn-setup-launch').addEventListener('click', async () => {
+            if (game.isMultiplayer) {
+                if (!mp.isHost) return;
+                await mp.updateRoomStatus('racing', { courseId: game.selectedCourseId });
+            } else {
+                game.startSinglePlayer();
+            }
         });
 
         // 결과 화면 버튼들
@@ -3324,7 +3881,7 @@
                     showToast('방장이 대기실을 다시 열기를 기다리는 중입니다.');
                 }
             } else {
-                game.startSinglePlayer();
+                openSetupScreen(false);
             }
         });
 
